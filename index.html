@@ -1,0 +1,2115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Academic website of Dr. Sagnik Bhattacharyya, researcher in wireless communications.">
+<title>Dr. Sagnik Bhattacharyya | Academic Website</title>
+
+<style>
+
+:root {
+    --navy: #142d4e;
+    --blue: #235a9f;
+    --lightblue: #eaf0f8;
+    --background: #f5f7fa;
+    --white: #ffffff;
+    --text: #334155;
+    --muted: #64748b;
+    --border: #e2e8f0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.75;
+}
+
+a {
+    color: var(--blue);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+button, input {
+    font: inherit;
+}
+
+/* Navigation bar */
+
+header {
+    background: var(--navy);
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+}
+
+.nav-container {
+    max-width: 1450px;
+    margin: auto;
+    padding: 18px 35px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.brand {
+    color: white;
+    font-size: 21px;
+    font-weight: bold;
+    line-height: 1.4;
+}
+
+.brand small {
+    display: block;
+    font-size: 10px;
+    font-weight: normal;
+    letter-spacing: 2px;
+    color: #b9cde5;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+nav a {
+    color: #dce7f5;
+    font-size: 14px;
+    padding: 8px 11px;
+    border-radius: 5px;
+    white-space: nowrap;
+}
+
+nav a:hover,
+nav a.active {
+    background: rgba(255,255,255,0.15);
+    color: white;
+    text-decoration: none;
+}
+
+/* Main layout */
+
+.layout {
+    max-width: 1350px;
+    margin: 35px auto;
+    padding: 0 30px;
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap: 40px;
+    align-items: start;
+}
+
+/* Profile sidebar */
+
+.sidebar {
+    position: sticky;
+    top: 115px;
+    padding: 25px 20px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.profile-photo {
+    width: 175px;
+    height: 175px;
+    border-radius: 50%;
+    margin: 0 auto 22px;
+    background: var(--lightblue);
+    border: 4px solid white;
+    box-shadow: 0 0 0 2px var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: var(--navy);
+    font-size: 48px;
+    font-weight: bold;
+}
+
+.profile-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-name {
+    color: var(--navy);
+    font-size: 20px;
+    line-height: 1.4;
+    margin: 10px 0;
+}
+
+.position {
+    color: var(--blue);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.affiliation {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--muted);
+}
+
+.location {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.social-links {
+    border-top: 1px solid var(--border);
+    margin-top: 20px;
+    padding-top: 12px;
+}
+
+.social-links a {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 5px;
+    font-size: 14px;
+    border-radius: 5px;
+}
+
+.social-links a:hover {
+    background: var(--lightblue);
+    text-decoration: none;
+}
+
+/* Page styling */
+
+main {
+    min-width: 0;
+    min-height: 75vh;
+    background: white;
+    padding: 35px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.page {
+    display: none;
+    animation: fadeIn 0.25s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.eyebrow {
+    color: var(--blue);
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-size: 36px;
+    line-height: 1.3;
+    color: var(--navy);
+    margin: 10px 0 25px;
+}
+
+h2 {
+    font-size: 24px;
+    color: var(--navy);
+    margin-top: 35px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--border);
+}
+
+h3 {
+    color: var(--navy);
+    font-size: 17px;
+    margin-bottom: 5px;
+}
+
+p {
+    margin: 10px 0 18px;
+}
+
+.intro {
+    font-size: 17px;
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* Buttons */
+
+.button-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 25px 0;
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 19px;
+    background: white;
+    color: var(--blue);
+    border: 1px solid var(--blue);
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.btn.primary {
+    background: var(--navy);
+    color: white;
+    border-color: var(--navy);
+}
+
+.btn:hover {
+    background: var(--lightblue);
+    color: var(--navy);
+    text-decoration: none;
+}
+
+/* Academic statistics */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 25px 0 12px;
+}
+
+.stat {
+    background: var(--lightblue);
+    padding: 20px 10px;
+    text-align: center;
+    border-radius: 8px;
+    border: 1px solid #dce6f4;
+}
+
+.stat strong {
+    display: block;
+    color: var(--navy);
+    font-size: 32px;
+    line-height: 1.4;
+}
+
+.stat span {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* Research tags */
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.tags span {
+    background: var(--lightblue);
+    color: var(--navy);
+    border-radius: 5px;
+    padding: 8px 13px;
+    font-size: 13px;
+}
+
+/* News timeline */
+
+.timeline {
+    margin: 20px 0;
+}
+
+.timeline-item {
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr);
+    gap: 20px;
+    border-bottom: 1px solid var(--border);
+    padding: 18px 0;
+}
+
+.date {
+    color: var(--blue);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.timeline-item h3 {
+    margin: 0 0 5px;
+}
+
+.timeline-item p {
+    margin: 0;
+    font-size: 14px;
+}
+
+/* Research cards */
+
+.research-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.research-card {
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--blue);
+    padding: 20px;
+    border-radius: 7px;
+    background: #fafbfd;
+}
+
+.research-card h3 {
+    margin-top: 0;
+}
+
+.research-card p {
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+.research-number {
+    color: var(--blue);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* Publications */
+
+.publication-controls {
+    margin: 25px 0;
+}
+
+.search-box {
+    width: 100%;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 12px 15px;
+    font-size: 14px;
+    outline: none;
+}
+
+.search-box:focus {
+    border-color: var(--blue);
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 15px 0;
+}
+
+.filter-btn {
+    background: var(--lightblue);
+    color: var(--navy);
+    border: none;
+    padding: 8px 14px;
+    font-size: 13px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.filter-btn.active {
+    background: var(--navy);
+    color: white;
+}
+
+.publication {
+    border-bottom: 1px solid var(--border);
+    padding: 20px 0;
+}
+
+.publication-title {
+    font-size: 16px;
+    font-weight: bold;
+    color: var(--navy);
+    line-height: 1.6;
+    margin: 8px 0;
+}
+
+.authors {
+    font-size: 14px;
+    margin: 5px 0;
+}
+
+.venue {
+    font-size: 14px;
+    color: var(--muted);
+    font-style: italic;
+}
+
+.pub-label {
+    display: inline-block;
+    padding: 3px 9px;
+    font-size: 11px;
+    font-weight: bold;
+    background: var(--lightblue);
+    color: var(--navy);
+    border-radius: 4px;
+    margin-right: 6px;
+}
+
+.pub-label.accepted {
+    background: #fff3df;
+    color: #946200;
+}
+
+.pub-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.pub-links a,
+.pub-links button {
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    padding: 4px 11px;
+    font-size: 12px;
+    color: var(--blue);
+    background: white;
+    cursor: pointer;
+}
+
+.pub-links a:hover,
+.pub-links button:hover {
+    background: var(--lightblue);
+    text-decoration: none;
+}
+
+/* Experience and awards */
+
+.entry {
+    border-left: 3px solid var(--blue);
+    padding: 0 0 5px 20px;
+    margin: 25px 0;
+}
+
+.entry h3 {
+    margin-top: 5px;
+    margin-bottom: 4px;
+}
+
+.entry p {
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+.entry-date {
+    color: var(--blue);
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.award {
+    padding: 20px;
+    margin: 15px 0;
+    background: #fafbfd;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--blue);
+    border-radius: 6px;
+}
+
+.award h3 {
+    margin-top: 5px;
+}
+
+.award p {
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+/* Academic service */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+th, td {
+    border-bottom: 1px solid var(--border);
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background: var(--lightblue);
+    color: var(--navy);
+}
+
+td:last-child,
+th:last-child {
+    text-align: center;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+/* Footer */
+
+footer {
+    background: var(--navy);
+    color: #dce7f5;
+    text-align: center;
+    padding: 25px;
+    font-size: 13px;
+    margin-top: 40px;
+}
+
+footer a {
+    color: white;
+}
+
+/* Mobile layout */
+
+@media (max-width: 1050px) {
+    .nav-container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    header {
+        position: relative;
+    }
+
+    .sidebar {
+        position: static;
+    }
+
+    .layout {
+        gap: 20px;
+        grid-template-columns: 220px minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 760px) {
+    .layout {
+        display: block;
+        padding: 0 15px;
+        margin-top: 20px;
+    }
+
+    .sidebar {
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    main {
+        padding: 22px;
+    }
+
+    .nav-container {
+        padding: 15px;
+    }
+
+    nav a {
+        font-size: 12px;
+        padding: 7px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    .research-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        gap: 8px;
+    }
+
+    .stat strong {
+        font-size: 25px;
+    }
+
+    .stat span {
+        font-size: 11px;
+    }
+
+    .timeline-item {
+        grid-template-columns: 80px minmax(0, 1fr);
+        gap: 10px;
+    }
+}
+
+@media print {
+    header, footer, .sidebar, .button-row {
+        display: none;
+    }
+
+    body, main {
+        background: white;
+    }
+
+    .layout {
+        display: block;
+        margin: 0;
+        padding: 0;
+    }
+
+    main {
+        border: none;
+        padding: 0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="nav-container">
+
+        <a class="brand" href="#home">
+            Sagnik Bhattacharyya
+            <small>ACADEMIC WEBSITE</small>
+        </a>
+
+        <nav aria-label="Main navigation">
+            <a href="#home" data-page="home">Home</a>
+            <a href="#news" data-page="news">News</a>
+            <a href="#research" data-page="research">Research</a>
+            <a href="#publications" data-page="publications">Publications</a>
+            <a href="#experience" data-page="experience">Experience</a>
+            <a href="#awards" data-page="awards">Awards</a>
+            <a href="#service" data-page="service">Academic Service</a>
+            <a href="#cv" data-page="cv">CV</a>
+        </nav>
+
+    </div>
+</header>
+
+<div class="layout">
+
+<!-- PROFILE SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="profile-photo">
+        <span id="initials">SB</span>
+        <img src="profile.jpg"
+             alt="Sagnik Bhattacharyya"
+             hidden
+             onload="this.hidden=false;document.getElementById('initials').hidden=true;"
+             onerror="this.hidden=true;">
+    </div>
+
+    <div class="profile-name">
+        Sagnik Bhattacharyya, Ph.D.
+    </div>
+
+    <div class="position">
+        Postdoctoral Scholar
+    </div>
+
+    <p class="affiliation">
+        Intelligent Wireless Communication Lab (i-Wic Lab)<br><br>
+        Institute of Communications Engineering<br>
+        National Sun Yat-sen University
+    </p>
+
+    <p class="location">
+        Kaohsiung, Taiwan
+    </p>
+
+    <div class="social-links">
+
+        <a href="mailto:sagnikbhattacharyya95@gmail.com">
+            Email <span>↗</span>
+        </a>
+
+        <a href="https://scholar.google.com/citations?user=uNsHncYAAAAJ&hl=en"
+           target="_blank" rel="noopener">
+            Google Scholar <span>↗</span>
+        </a>
+
+        <a href="https://www.linkedin.com/in/sagnik-bhattacharyya-70614811b/"
+           target="_blank" rel="noopener">
+            LinkedIn <span>↗</span>
+        </a>
+
+        <a href="https://github.com/sagnik-bhattacharyya"
+           target="_blank" rel="noopener">
+            GitHub <span>↗</span>
+        </a>
+
+        <a href="#cv">
+            Curriculum Vitae <span>→</span>
+        </a>
+
+    </div>
+
+</aside>
+
+<main>
+
+<!-- HOME PAGE -->
+
+<section class="page active" id="home">
+
+    <div class="eyebrow">Welcome to my academic website</div>
+
+    <h1>About Me</h1>
+
+    <p class="intro">
+        I am a postdoctoral research scholar at the Intelligent
+        Wireless Communication Lab (i-Wic Lab), Institute of
+        Communications Engineering, National Sun Yat-sen
+        University (NSYSU), Taiwan, working with Prof. Keshav Singh.
+    </p>
+
+    <p>
+        I received my Ph.D. and M.S. (Research) degrees in Wireless
+        Communications from the Indian Institute of Technology
+        Ropar (IIT Ropar), India, under the supervision of
+        Dr. Sam Darshi.
+    </p>
+
+    <p>
+        The goal of my research is to develop practical and
+        resource-efficient communication techniques for
+        next-generation wireless networks. I investigate advanced
+        multiple-access techniques, interference-management strategies,
+        and cooperative-communication frameworks through analytical
+        modelling, performance evaluation, and experimental validation
+        using software-defined radio platforms and USRP testbeds.
+    </p>
+
+    <p>
+        By connecting theoretical developments with hardware
+        implementation, I aim to design reliable and practical
+        wireless solutions for applications including vehicular
+        networks, UAV-assisted communications, SWIPT, and
+        pinching antenna systems.
+    </p>
+
+    <div class="button-row">
+        <a href="#publications" class="btn primary">
+            Explore Publications →
+        </a>
+        <a href="#cv" class="btn">
+            View CV
+        </a>
+    </div>
+
+    <div class="stats">
+
+        <div class="stat">
+            <strong id="journal-count">13</strong>
+            <span>Journal Papers</span>
+        </div>
+
+        <div class="stat">
+            <strong id="conference-count">9</strong>
+            <span>Conference Papers*</span>
+        </div>
+
+        <div class="stat">
+            <strong>PMRF</strong>
+            <span>Doctoral Fellowship</span>
+        </div>
+
+    </div>
+
+    <p class="muted">
+        *Published or accepted conference papers currently listed
+        on this website.
+    </p>
+
+    <h2>Research Interests</h2>
+
+    <div class="tags">
+        <span>Next-Generation Wireless Networks</span>
+        <span>Pinching Antenna Systems</span>
+        <span>Environment Division Multiple Access</span>
+        <span>Rate-Splitting Multiple Access</span>
+        <span>Non-Orthogonal Multiple Access</span>
+        <span>Physical Layer Security</span>
+        <span>Covert Communications</span>
+        <span>Integrated Sensing and Communication</span>
+        <span>Cooperative Communications</span>
+        <span>SWIPT and Energy Harvesting</span>
+        <span>SDR and USRP Testbeds</span>
+    </div>
+
+    <h2>Recent News</h2>
+
+    <div id="recent-news"></div>
+
+    <a href="#news">View all news →</a>
+
+</section>
+
+<!-- NEWS PAGE -->
+
+<section class="page" id="news">
+
+    <div class="eyebrow">Academic updates</div>
+    <h1>News</h1>
+
+    <p>
+        Recent research developments, publications, conference
+        acceptances, and academic milestones.
+    </p>
+
+    <div id="all-news"></div>
+
+</section>
+
+<!-- RESEARCH PAGE -->
+
+<section class="page" id="research">
+
+    <div class="eyebrow">Research overview</div>
+    <h1>Research</h1>
+
+    <p class="intro">
+        My research focuses on the theoretical development,
+        performance analysis, optimization, and experimental
+        validation of next-generation wireless communication systems.
+    </p>
+
+    <div class="research-grid">
+
+        <article class="research-card">
+            <span class="research-number">01</span>
+            <h3>Emerging Antenna Architectures</h3>
+            <p>
+                Pinching antenna systems (PASS), segmented
+                waveguide antenna architectures (SWAN), and
+                environment division multiple access (EDMA)
+                for flexible wireless connectivity and
+                interference management.
+            </p>
+        </article>
+
+        <article class="research-card">
+            <span class="research-number">02</span>
+            <h3>Advanced Multiple Access</h3>
+            <p>
+                Rate-splitting multiple access (RSMA),
+                non-orthogonal multiple access (NOMA),
+                quadrature-domain multiple access, and
+                split-packet interference management.
+            </p>
+        </article>
+
+        <article class="research-card">
+            <span class="research-number">03</span>
+            <h3>Physical Layer Security</h3>
+            <p>
+                Secrecy performance, covert communications,
+                and interference-aware secure transmission
+                strategies for next-generation wireless networks.
+            </p>
+        </article>
+
+        <article class="research-card">
+            <span class="research-number">04</span>
+            <h3>Integrated Sensing and Communication</h3>
+            <p>
+                Joint sensing and communication using
+                advanced multiple-access techniques and
+                reconfigurable antenna architectures.
+            </p>
+        </article>
+
+        <article class="research-card">
+            <span class="research-number">05</span>
+            <h3>Cooperative Communications</h3>
+            <p>
+                Multi-user cooperation, network-coded
+                cooperation, UAV-assisted communications,
+                vehicular networks, and finite blocklength
+                communication systems.
+            </p>
+        </article>
+
+        <article class="research-card">
+            <span class="research-number">06</span>
+            <h3>Experimental Wireless Communications</h3>
+            <p>
+                Hardware prototyping and experimental
+                validation using software-defined radios,
+                USRP testbeds, and practical signal
+                processing frameworks.
+            </p>
+        </article>
+
+    </div>
+
+    <h2>Energy-Efficient Communications</h2>
+
+    <p>
+        My research also explores simultaneous wireless
+        information and power transfer (SWIPT), energy
+        harvesting, and resource-efficient transmission
+        strategies.
+    </p>
+
+    <div class="button-row">
+        <a href="#publications" class="btn primary">
+            Related Publications →
+        </a>
+    </div>
+
+</section>
+
+<!-- PUBLICATIONS PAGE -->
+
+<section class="page" id="publications">
+
+    <div class="eyebrow">Research output</div>
+    <h1>Publications</h1>
+
+    <p>
+        Journal articles, conference papers, book chapters,
+        and patent applications.
+    </p>
+
+    <a href="https://scholar.google.com/citations?user=uNsHncYAAAAJ&hl=en"
+       class="btn"
+       target="_blank"
+       rel="noopener">
+        View Google Scholar Profile ↗
+    </a>
+
+    <div class="publication-controls">
+
+        <input type="search"
+               id="publication-search"
+               class="search-box"
+               aria-label="Search publications"
+               placeholder="Search by title, author, journal or year...">
+
+        <div class="filters">
+
+            <button class="filter-btn active" data-filter="all">
+                All
+            </button>
+
+            <button class="filter-btn" data-filter="journal">
+                Journals
+            </button>
+
+            <button class="filter-btn" data-filter="conference">
+                Conferences
+            </button>
+
+            <button class="filter-btn" data-filter="preprint">
+                Preprints
+            </button>
+
+            <button class="filter-btn" data-filter="chapter">
+                Book Chapters
+            </button>
+
+            <button class="filter-btn" data-filter="patent">
+                Patents
+            </button>
+
+        </div>
+
+        <p class="muted" id="publication-result"></p>
+
+    </div>
+
+    <div id="publication-list"></div>
+
+</section>
+
+<!-- EXPERIENCE PAGE -->
+
+<section class="page" id="experience">
+
+    <div class="eyebrow">Academic journey</div>
+    <h1>Experience & Education</h1>
+
+    <h2>Professional Experience</h2>
+
+    <div class="entry">
+        <div class="entry-date">August 2026 – Present</div>
+
+        <h3>Postdoctoral Scholar</h3>
+
+        <p>
+            <strong>National Sun Yat-sen University (NSYSU)</strong>,
+            Kaohsiung, Taiwan
+        </p>
+
+        <p>Institute of Communications Engineering</p>
+        <p>Intelligent Wireless Communication Lab (i-Wic Lab)</p>
+        <p>Lab Director: Prof. Keshav Singh</p>
+    </div>
+
+    <div class="entry">
+        <div class="entry-date">February 2026 – July 2026</div>
+
+        <h3>Research Assistant</h3>
+
+        <p>
+            <strong>National Sun Yat-sen University (NSYSU)</strong>,
+            Kaohsiung, Taiwan
+        </p>
+
+        <p>Institute of Communications Engineering</p>
+        <p>Intelligent Wireless Communication Lab (i-Wic Lab)</p>
+        <p>Lab Director: Prof. Keshav Singh</p>
+    </div>
+
+    <h2>Education</h2>
+
+    <div class="entry">
+
+        <div class="entry-date">2021 – 2026</div>
+
+        <h3>Ph.D. in Wireless Communications</h3>
+
+        <p>
+            <strong>Indian Institute of Technology Ropar</strong>
+        </p>
+
+        <p>Advisor: Dr. Sam Darshi</p>
+
+        <p>
+            <strong>Thesis:</strong>
+            Performance Enhancement Strategies Based on
+            Rate-Splitting Multiple Access for Next-Generation
+            Wireless Systems.
+        </p>
+
+        <p>GPA: 9.00/10</p>
+
+    </div>
+
+    <div class="entry">
+
+        <div class="entry-date">2018 – 2021</div>
+
+        <h3>M.S. (Research) in Wireless Communications</h3>
+
+        <p>
+            <strong>Indian Institute of Technology Ropar</strong>
+        </p>
+
+        <p>Advisor: Dr. Sam Darshi</p>
+
+        <p>
+            <strong>Thesis:</strong>
+            Peer conscious opportunistic network-coded
+            cooperative systems for next-generation
+            wireless networks.
+        </p>
+
+        <p>GPA: 8.29/10</p>
+
+    </div>
+
+    <div class="entry">
+
+        <div class="entry-date">2014 – 2018</div>
+
+        <h3>B.Tech. in Electronics and Communication Engineering</h3>
+
+        <p><strong>Techno Main Salt Lake</strong></p>
+
+        <p>
+            Affiliated with Maulana Abul Kalam Azad
+            University of Technology.
+        </p>
+
+        <p>GPA: 8.44/10</p>
+
+    </div>
+
+</section>
+
+<!-- AWARDS PAGE -->
+
+<section class="page" id="awards">
+
+    <div class="eyebrow">Honours and recognition</div>
+    <h1>Awards & Achievements</h1>
+
+    <div class="award">
+        <div class="entry-date">2022 – 2025</div>
+        <h3>Prime Minister's Research Fellowship (PMRF)</h3>
+        <p>
+            Prestigious doctoral research fellowship awarded
+            in India.
+        </p>
+    </div>
+
+    <div class="award">
+        <div class="entry-date">2018 – 2021</div>
+        <h3>MHRD Fellowship</h3>
+        <p>
+            Ministry of Human Resource Development Fellowship
+            during M.S. (Research) at IIT Ropar.
+        </p>
+    </div>
+
+    <div class="award">
+        <div class="entry-date">2018</div>
+        <h3>Graduate Aptitude Test in Engineering (GATE)</h3>
+        <p>Qualified with 94.7 percentile.</p>
+    </div>
+
+    <div class="award">
+        <div class="entry-date">2017</div>
+        <h3>Engineering Olympiad</h3>
+        <p>Certificate of Merit.</p>
+    </div>
+
+</section>
+
+<!-- ACADEMIC SERVICE PAGE -->
+
+<section class="page" id="service">
+
+    <div class="eyebrow">Professional contributions</div>
+    <h1>Academic Service</h1>
+
+    <div class="stats">
+
+        <div class="stat">
+            <strong>37</strong>
+            <span>Journal Reviews</span>
+        </div>
+
+        <div class="stat">
+            <strong>12</strong>
+            <span>Journals Reviewed</span>
+        </div>
+
+        <div class="stat">
+            <strong>8</strong>
+            <span>Conference Series</span>
+        </div>
+
+    </div>
+
+    <h2>Journal Reviewing</h2>
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Journal</th>
+                <th>Reviews</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            <tr>
+                <td>IEEE Transactions on Wireless Communications</td>
+                <td>4</td>
+            </tr>
+
+            <tr>
+                <td>IEEE Transactions on Communications</td>
+                <td>4</td>
+            </tr>
+
+            <tr>
+                <td>IEEE Transactions on Vehicular Technology</td>
+                <td>11</td>
+            </tr>
+
+            <tr>
+                <td>IEEE Wireless Communications Letters</td>
+                <td>6</td>
+            </tr>
+
+            <tr>
+                <td>IEEE Communications Letters</td>
+                <td>2</td>
+            </tr>
+
+            <tr>
+                <td>IEEE Transactions on Network Science and Engineering</td>
+                <td>3</td>
+            </tr>
+
+            <tr>
+                <td>IEEE Journal on Selected Areas in Communications</td>
+                <td>1</td>
+            </tr>
+
+            <tr>
+                <td>IEEE Transactions on Consumer Electronics</td>
+                <td>1</td>
+            </tr>
+
+            <tr>
+                <td>IEEE Internet of Things Journal</td>
+                <td>2</td>
+            </tr>
+
+            <tr>
+                <td>IEEE Transactions on Broadcasting</td>
+                <td>1</td>
+            </tr>
+
+            <tr>
+                <td>IEEE Journal of Selected Topics in Signal Processing</td>
+                <td>1</td>
+            </tr>
+
+            <tr>
+                <td>Telecommunication Systems</td>
+                <td>1</td>
+            </tr>
+
+        </tbody>
+
+    </table>
+
+    <h2>Conference Reviewing</h2>
+
+    <ul>
+        <li>IEEE International Conference on Communications (ICC), 2022</li>
+        <li>IEEE Global Communications Conference (GLOBECOM), 2026</li>
+        <li>IEEE Wireless Communications and Networking Conference (WCNC), 2025</li>
+        <li>IEEE Military Communications Conference (MILCOM), 2026</li>
+        <li>IEEE Vehicular Technology Conference (VTC), 2023</li>
+        <li>National Conference on Communications (NCC), 2022 and 2023</li>
+        <li>IEEE Consumer Communications and Networking Conference (CCNC), 2022</li>
+        <li>IEEE Delhi Section Conference (DELCON), 2026</li>
+    </ul>
+
+    <h2>Leadership Roles</h2>
+
+    <div class="entry">
+        <div class="entry-date">2022 – 2024</div>
+        <h3>Student Branch Vice-Chair</h3>
+        <p>IEEE Student Chapter, IIT Ropar</p>
+    </div>
+
+    <div class="entry">
+        <div class="entry-date">2021 – 2022</div>
+        <h3>Student Branch Chair</h3>
+        <p>IEEE Student Chapter, IIT Ropar</p>
+    </div>
+
+    <div class="entry">
+        <div class="entry-date">2021 – 2024</div>
+        <h3>President</h3>
+        <p>Research Scholars' Forum, IIT Ropar</p>
+    </div>
+
+</section>
+
+<!-- CV PAGE -->
+
+<section class="page" id="cv">
+
+    <div class="eyebrow">Curriculum vitae</div>
+
+    <h1>Sagnik Bhattacharyya, Ph.D.</h1>
+
+    <p>
+        <strong>Postdoctoral Scholar</strong><br>
+        Institute of Communications Engineering<br>
+        National Sun Yat-sen University, Taiwan
+    </p>
+
+    <p>
+        Email:
+        <a href="mailto:sagnikbhattacharyya95@gmail.com">
+            sagnikbhattacharyya95@gmail.com
+        </a>
+    </p>
+
+    <div class="button-row">
+
+        <button class="btn primary" onclick="window.print()">
+            Print / Save CV Summary as PDF
+        </button>
+
+        <!--
+        After uploading a public version of your CV,
+        remove the comment markers around the link below.
+
+        <a href="CV.pdf" class="btn" download>
+            Download Full CV
+        </a>
+        -->
+
+    </div>
+
+    <h2>Research Profile</h2>
+
+    <p>
+        Wireless communications researcher specializing in
+        advanced multiple access, interference management,
+        cooperative communications, emerging antenna systems,
+        and experimental validation.
+    </p>
+
+    <h2>Professional Experience</h2>
+
+    <div class="entry">
+        <div class="entry-date">August 2026 – Present</div>
+        <h3>Postdoctoral Scholar</h3>
+        <p>National Sun Yat-sen University, Taiwan</p>
+    </div>
+
+    <div class="entry">
+        <div class="entry-date">February – July 2026</div>
+        <h3>Research Assistant</h3>
+        <p>National Sun Yat-sen University, Taiwan</p>
+    </div>
+
+    <h2>Education</h2>
+
+    <ul>
+        <li>
+            Ph.D., Wireless Communications,
+            IIT Ropar, 2021–2026.
+        </li>
+
+        <li>
+            M.S. (Research), Wireless Communications,
+            IIT Ropar, 2018–2021.
+        </li>
+
+        <li>
+            B.Tech., Electronics and Communication Engineering,
+            Techno Main Salt Lake, 2014–2018.
+        </li>
+    </ul>
+
+    <h2>Research Publications</h2>
+
+    <div id="cv-publications"></div>
+
+    <h2>Selected Awards</h2>
+
+    <ul>
+        <li>Prime Minister's Research Fellowship, 2022–2025.</li>
+        <li>MHRD Fellowship, 2018–2021.</li>
+        <li>GATE Qualified, 94.7 percentile, 2018.</li>
+        <li>Engineering Olympiad Certificate of Merit, 2017.</li>
+    </ul>
+
+    <h2>Academic Service</h2>
+
+    <p>
+        Reviewer for 12 journals and eight conference series.
+        Completed 37 journal manuscript reviews as recorded
+        in the supplied CV.
+    </p>
+
+</section>
+
+</main>
+</div>
+
+<footer>
+    &copy; <span id="current-year">2026</span>
+    Sagnik Bhattacharyya.
+    &nbsp; | &nbsp;
+    <a href="mailto:sagnikbhattacharyya95@gmail.com">
+        Contact
+    </a>
+</footer>
+
+<script>
+
+/* =========================================
+   NEWS DATABASE
+
+   Add new announcements at the top.
+   The homepage will automatically display
+   the first four announcements.
+========================================= */
+
+const news = [
+
+    {
+        date: "Oct 2026",
+        title: "Publication in IEEE Transactions on Communications",
+        description: "Pinching Antenna Assisted Integrated Sensing and Communication Using Quadrature RSMA."
+    },
+
+    {
+        date: "Aug 2026",
+        title: "Joined NSYSU as a Postdoctoral Scholar",
+        description: "Intelligent Wireless Communication Lab (i-Wic Lab), National Sun Yat-sen University, Taiwan."
+    },
+
+    {
+        date: "2026",
+        title: "Two papers accepted at IEEE GLOBECOM 2026",
+        description: "Research on pinching antenna-assisted EDMA-NOMA transmissions and continuous pinching antenna deployment."
+    },
+
+    {
+        date: "Jul 2026",
+        title: "Publication in IEEE Wireless Communications Letters",
+        description: "Performance Analysis of RSMA-Enabled SWIPT in Pinching Antenna Systems."
+    },
+
+    {
+        date: "Apr 2026",
+        title: "Publication in IEEE Transactions on Vehicular Technology",
+        description: "Q-RSMA Based Multi-User Cooperation in UAV-Assisted Vehicular Networks: A Finite Blocklength Perspective."
+    },
+
+    {
+        date: "Feb 2026",
+        title: "Joined National Sun Yat-sen University",
+        description: "Joined the Intelligent Wireless Communication Lab as a Research Assistant."
+    },
+
+    {
+        date: "2026",
+        title: "Completed Ph.D. in Wireless Communications",
+        description: "Indian Institute of Technology Ropar, India."
+    },
+
+    {
+        date: "2022",
+        title: "Awarded Prime Minister's Research Fellowship",
+        description: "PMRF doctoral fellowship for the period 2022–2025."
+    }
+
+];
+
+
+/* =========================================
+   PUBLICATION DATABASE
+
+   Format:
+   ID, Category, Year, Title, Authors,
+   Publication details, URL, Status
+
+   Add new papers here.
+========================================= */
+
+const publications = [
+
+    // JOURNAL PUBLICATIONS
+
+    [
+        "J13", "journal", 2026,
+        "Pinching Antenna Assisted Integrated Sensing and Communication Using Quadrature RSMA",
+        "S. Bhattacharyya, S. Kumar, K. Singh, Y. Liu, and C. P. Li",
+        "IEEE Transactions on Communications, pp. 1–16, Oct. 2026.",
+        "https://ieeexplore.ieee.org/document/11755502",
+        "Published"
+    ],
+
+    [
+        "J12", "journal", 2026,
+        "Design, Prototyping, and Experimental Validation for Quadrature NOMA",
+        "S. Bhattacharyya, S. Kumar, G. Rathi, S. Darshi, K. Singh, and Z. Ding",
+        "IEEE Transactions on Vehicular Technology, pp. 1–14. CV lists Oct. 2025 and publication year 2026.",
+        "https://ieeexplore.ieee.org/document/11749614",
+        "Published"
+    ],
+
+    [
+        "J11", "journal", 2026,
+        "Performance Analysis of RSMA-Enabled SWIPT in Pinching Antenna Systems",
+        "S. Bhattacharyya, S. Kumar, K. Singh, and C. P. Li",
+        "IEEE Wireless Communications Letters, pp. 1–5, July 2026.",
+        "https://ieeexplore.ieee.org/document/11612902",
+        "Published"
+    ],
+
+    [
+        "J10", "journal", 2026,
+        "Q-RSMA Based Multi-User Cooperation in UAV-Assisted Vehicular Networks: A Finite Blocklength Perspective",
+        "S. Bhattacharyya, S. Kumar, P. Kumar, S. Darshi, and B. Kumbhani",
+        "IEEE Transactions on Vehicular Technology, pp. 1–6, Apr. 2026.",
+        "https://ieeexplore.ieee.org/document/11488928",
+        "Published"
+    ],
+
+    [
+        "J9", "journal", 2026,
+        "SPIM RSMA: Prototyping and Experimental Validation of Its Superiority Over Traditional RSMA",
+        "S. Bhattacharyya, S. Kumar, S. Darshi, and K. Singh",
+        "IEEE Wireless Communications Letters, vol. 15, pp. 3094–3098, 2026.",
+        "https://ieeexplore.ieee.org/document/11515213",
+        "Published"
+    ],
+
+    [
+        "J8", "journal", 2026,
+        "SPIM: Split-Packet Interference Management for Uplink RSMA in Next-Generation Wireless Networks",
+        "S. Bhattacharyya, S. Darshi, K. Singh, and B. Clerckx",
+        "IEEE Transactions on Wireless Communications, vol. 25, pp. 15316–15332, 2026.",
+        "https://ieeexplore.ieee.org/document/11483277",
+        "Published"
+    ],
+
+    [
+        "J7", "journal", 2026,
+        "Rate-Splitting-Aided Multi-User Cooperation for Next-Generation Vehicular Clusters",
+        "S. Bhattacharyya, S. Darshi, and D. Thai Hoang",
+        "IEEE Transactions on Wireless Communications, vol. 25, pp. 11207–11222, 2026.",
+        "https://ieeexplore.ieee.org/document/11367373",
+        "Published"
+    ],
+
+    [
+        "J6", "journal", 2025,
+        "Performance Evaluation of Coded Cooperation System Using Software-Defined Radios",
+        "A. Ashok, B. W. Yu, S. Bhattacharyya, S. Darshi, and J.-Y. Pan",
+        "IEEE Sensors Journal, vol. 25, no. 12, pp. 22984–22993, June 2025.",
+        "https://ieeexplore.ieee.org/document/11002401",
+        "Published"
+    ],
+
+    [
+        "J5", "journal", 2025,
+        "Outage Analysis of Downlink RSMA in Vehicular Cluster: A Copula-Based Approach",
+        "S. Bhattacharyya, S. Darshi, and Z. Lin",
+        "IEEE Wireless Communications Letters, vol. 14, no. 5, pp. 1486–1490, May 2025.",
+        "https://ieeexplore.ieee.org/document/10906512",
+        "Published"
+    ],
+
+    [
+        "J4", "journal", 2024,
+        "Hybrid Relaying Based Cross Layer MAC Protocol Using Variable Beacon for Cooperative Vehicles",
+        "S. Bhattacharyya, P. Kumar, S. Darshi, S. Majhi, B. Kumbhani, and A. A. Almohammedi",
+        "IEEE Transactions on Vehicular Technology, vol. 73, no. 1, pp. 258–267, Jan. 2024.",
+        "https://ieeexplore.ieee.org/document/10227574",
+        "Published"
+    ],
+
+    [
+        "J3", "journal", 2023,
+        "Cross Layer MAC Protocol for a Peer Conscious Opportunistic Network Coded Cooperation System",
+        "S. Bhattacharyya, P. Kumar, S. Darshi, S. Agarwal, and S. Shailendra",
+        "IEEE Transactions on Mobile Computing, vol. 22, no. 12, pp. 7014–7026, Dec. 2023.",
+        "https://ieeexplore.ieee.org/document/9894079",
+        "Published"
+    ],
+
+    [
+        "J2", "journal", 2023,
+        "Outage Analysis Using Probabilistic Channel Model for Drone Assisted Multi-User Coded Cooperation System",
+        "P. Kumar, S. Bhattacharyya, S. Darshi, S. Majhi, A. A. Almohammedi, and S. Shailendra",
+        "IEEE Transactions on Vehicular Technology, vol. 72, no. 8, pp. 10273–10285, Aug. 2023.",
+        "https://ieeexplore.ieee.org/document/10075344",
+        "Published"
+    ],
+
+    [
+        "J1", "journal", 2022,
+        "Drone Assisted Network Coded Cooperation With Energy Harvesting: Strengthening the Lifespan of the Wireless Networks",
+        "P. Kumar, S. Bhattacharyya, S. Darshi, A. Sharma, and A. A. Almohammedi",
+        "IEEE Access, vol. 10, pp. 43055–43070, Apr. 2022.",
+        "https://ieeexplore.ieee.org/document/9755159",
+        "Published"
+    ],
+
+    // CONFERENCE PUBLICATIONS
+
+    [
+        "C10", "conference", 2026,
+        "Performance Analysis of Pinching Antenna-Assisted EDMA-NOMA Transmissions",
+        "S. Bhattacharyya, S. Mondal, K. Singh, and C. P. Li",
+        "IEEE Global Communications Conference (GLOBECOM), Macau, China, 2026.",
+        "",
+        "Accepted"
+    ],
+
+    [
+        "C9", "conference", 2026,
+        "Sum-Rate Maximization in NOMA-Based PASS via Continuous Pinching Antennas Deployment",
+        "S. Talla, S. Bhattacharyya, K. Singh, S. Biswas, and C. P. Li",
+        "IEEE Global Communications Conference (GLOBECOM), Macau, China, 2026.",
+        "",
+        "Accepted"
+    ],
+
+    [
+        "C7", "conference", 2025,
+        "Capacity Enhancement of Near-Shore Communication Using Rate Splitting Multiple Access",
+        "S. Rauniyar, S. Bhattacharyya, P. Orten, S. Petersen, and S. Darshi",
+        "IEEE International Black Sea Conference on Communications and Networking (BlackSeaCom), Chisinau, Moldova, pp. 1–6, 2025.",
+        "https://ieeexplore.ieee.org/document/11193931",
+        "Published"
+    ],
+
+    [
+        "C6", "conference", 2025,
+        "Uplink Rate Splitting Multiple Access Based Multi-AUV Data Transmission Strategy for Advanced Underwater Acoustic Communication",
+        "S. Kumar, S. Bhattacharyya, S. Darshi, A. Bansal, and A. A. Jacob",
+        "IEEE International Conference on Computer and Communication Engineering (ICCCE), Kuala Lumpur, Malaysia, pp. 198–203, 2025.",
+        "https://ieeexplore.ieee.org/document/11474185",
+        "Published"
+    ],
+
+    [
+        "C5", "conference", 2024,
+        "RSMUC: An Alternative to Coded Cooperation for QoS Enhancements in Next Generation Vehicular Networks",
+        "S. Bhattacharyya, S. Darshi, B. Kumbhani, J. Y. Pan, and A. A. Almohammedi",
+        "IEEE Middle East Conference on Communications and Networking (MECOM), Abu Dhabi, UAE, pp. 392–397, 2024.",
+        "https://ieeexplore.ieee.org/document/10880921",
+        "Published"
+    ],
+
+    [
+        "C4", "conference", 2023,
+        "RSMA for Future Generation Multiple Access: Challenges and Opportunities",
+        "SK Singh, S. Bhattacharyya, R. Singh, B. Kumbhani, and S. Darshi",
+        "IEEE International Conference on Industrial and Information Systems (ICIIS), Peradeniya, 2023.",
+        "https://ieeexplore.ieee.org/document/10253542",
+        "Published"
+    ],
+
+    [
+        "C3", "conference", 2021,
+        "A Hybrid-Combine-and-Forward Relaying scheme for Network Coded Cooperative Systems",
+        "S. Bhattacharyya, P. Kumar, S. Sharma, S. Darshi, and A. A. Almohammedi",
+        "IEEE International Conference on Advanced Networks and Telecommunication Systems (ANTS), Hyderabad, India, 2021.",
+        "https://ieeexplore.ieee.org/document/9936936",
+        "Published"
+    ],
+
+    [
+        "C2", "conference", 2021,
+        "Full duplex relay assisted coded cooperation for next generation wireless networks",
+        "S. Bhattacharyya, P. Kumar, S. Darshi, O. Burnwal, and K. Singhal",
+        "IEEE India Council International Conference (INDICON), pp. 1–6, 2021.",
+        "https://ieeexplore.ieee.org/document/9691566",
+        "Published"
+    ],
+
+    [
+        "C1", "conference", 2021,
+        "Outage analysis for drone assisted multi-user coded cooperation",
+        "P. Kumar, S. Bhattacharyya, and S. Darshi",
+        "IEEE India Council International Conference (INDICON), pp. 1–6, 2021.",
+        "https://ieeexplore.ieee.org/document/9691689",
+        "Published"
+    ],
+
+    // BOOK CHAPTERS
+
+    [
+        "B1", "chapter", 2026,
+        "Role of Next-Generation Advanced Wireless Techniques for Disaster Management in Smart Cities",
+        "P. Kumar, S. Bhattacharyya, and S. Darshi",
+        "Challenges for Smart City Infrastructure, Technologies, and Their Future, IGI Global Scientific Publishing, pp. 223–254, 2026.",
+        "https://www.igi-global.com/chapter/role-of-next-generation-advanced-wireless-techniques-for-disaster-management-in-smart-cities/392547",
+        "Published"
+    ],
+
+    // PATENTS
+
+    [
+        "P1", "patent", 2025,
+        "Uplink Rate Splitting Multiple Access for Split-Packet Interference Management",
+        "S. Bhattacharyya, S. Kumar, S. Darshi, and S. Majhi",
+        "Provisional Patent Application No. 202511046888-0015-2025.",
+        "",
+        "Provisional Application"
+    ]
+
+];
+
+
+/* =========================================
+   PAGE NAVIGATION
+========================================= */
+
+function showPage() {
+
+    const requestedPage = window.location.hash.substring(1);
+
+    const validPages = [
+        "home",
+        "news",
+        "research",
+        "publications",
+        "experience",
+        "awards",
+        "service",
+        "cv"
+    ];
+
+    const currentPage = validPages.includes(requestedPage)
+        ? requestedPage
+        : "home";
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.toggle("active", page.id === currentPage);
+    });
+
+    document.querySelectorAll("nav a").forEach(link => {
+
+        const isActive = link.dataset.page === currentPage;
+
+        link.classList.toggle("active", isActive);
+
+        if (isActive) {
+            link.setAttribute("aria-current", "page");
+        } else {
+            link.removeAttribute("aria-current");
+        }
+
+    });
+
+    const activeHeading =
+        document.querySelector("#" + currentPage + " h1");
+
+    document.title =
+        activeHeading.textContent + " | Sagnik Bhattacharyya";
+
+    window.scrollTo(0, 0);
+
+}
+
+window.addEventListener("hashchange", showPage);
+
+showPage();
+
+
+/* =========================================
+   HTML ESCAPING
+========================================= */
+
+function escapeHTML(text) {
+
+    return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+
+}
+
+
+/* =========================================
+   NEWS RENDERING
+========================================= */
+
+function renderNews(items, target) {
+
+    document.getElementById(target).innerHTML =
+        '<div class="timeline">' +
+
+        items.map(item => `
+
+            <div class="timeline-item">
+
+                <div class="date">
+                    ${escapeHTML(item.date)}
+                </div>
+
+                <div>
+                    <h3>${escapeHTML(item.title)}</h3>
+                    <p>${escapeHTML(item.description)}</p>
+                </div>
+
+            </div>
+
+        `).join("") +
+
+        '</div>';
+
+}
+
+renderNews(news.slice(0, 4), "recent-news");
+
+renderNews(news, "all-news");
+
+
+/* =========================================
+   PUBLICATION SEARCH AND FILTERING
+========================================= */
+
+let activeFilter = "all";
+
+const categoryNames = {
+    journal: "Journal",
+    conference: "Conference",
+    preprint: "Preprint",
+    chapter: "Book Chapter",
+    patent: "Patent"
+};
+
+function highlightAuthor(authors) {
+
+    return escapeHTML(authors).replace(
+        /S\. Bhattacharyya/g,
+        "<strong>S. Bhattacharyya</strong>"
+    );
+
+}
+
+function renderPublications() {
+
+    const searchText = document
+        .getElementById("publication-search")
+        .value
+        .toLowerCase()
+        .trim();
+
+    const filtered = publications.filter(paper => {
+
+        const categoryMatch =
+            activeFilter === "all" ||
+            paper[1] === activeFilter;
+
+        const searchMatch =
+            paper.join(" ").toLowerCase().includes(searchText);
+
+        return categoryMatch && searchMatch;
+
+    });
+
+    const groups = [
+        ["journal", "Journal Publications"],
+        ["conference", "Conference Publications"],
+        ["preprint", "Preprints"],
+        ["chapter", "Book Chapters"],
+        ["patent", "Patent Applications"]
+    ];
+
+    let content = "";
+
+    groups.forEach(([category, heading]) => {
+
+        const items = filtered.filter(
+            paper => paper[1] === category
+        );
+
+        if (items.length === 0) return;
+
+        content += `<h2>${heading}</h2>`;
+
+        items.forEach(paper => {
+
+            const [id, type, year, title, authors,
+                   venue, url, status] = paper;
+
+            const statusClass =
+                status === "Accepted" ? " accepted" : "";
+
+            const statusLabel =
+                status !== "Published"
+                ? `<span class="pub-label${statusClass}">
+                       ${escapeHTML(status)}
+                   </span>`
+                : "";
+
+            const paperLink =
+                url
+                ? `<a href="${escapeHTML(url)}"
+                      target="_blank"
+                      rel="noopener">Paper ↗</a>`
+                : "";
+
+            content += `
+
+                <article class="publication">
+
+                    <span class="pub-label">
+                        ${categoryNames[type]}
+                    </span>
+
+                    <span class="pub-label">${year}</span>
+
+                    ${statusLabel}
+
+                    <div class="publication-title">
+                        [${escapeHTML(id)}] ${escapeHTML(title)}
+                    </div>
+
+                    <div class="authors">
+                        ${highlightAuthor(authors)}
+                    </div>
+
+                    <div class="venue">
+                        ${escapeHTML(venue)}
+                    </div>
+
+                    <div class="pub-links">
+
+                        ${paperLink}
+
+                        <button
+                            onclick="copyCitation('${id}', this)">
+                            Copy Citation
+                        </button>
+
+                    </div>
+
+                </article>
+
+            `;
+
+        });
+
+    });
+
+    document.getElementById("publication-list").innerHTML =
+        content || "<p>No matching publications found.</p>";
+
+    document.getElementById("publication-result").textContent =
+        "Showing " + filtered.length + " of " +
+        publications.length + " research records.";
+
+}
+
+document.querySelectorAll(".filter-btn").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        activeFilter = button.dataset.filter;
+
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+
+            btn.classList.toggle("active", btn === button);
+
+            btn.setAttribute(
+                "aria-pressed",
+                String(btn === button)
+            );
+
+        });
+
+        renderPublications();
+
+    });
+
+    button.setAttribute(
+        "aria-pressed",
+        String(button.dataset.filter === activeFilter)
+    );
+
+});
+
+document.getElementById("publication-search")
+    .addEventListener("input", renderPublications);
+
+renderPublications();
+
+
+/* =========================================
+   COPY CITATION FUNCTION
+========================================= */
+
+async function copyCitation(id, button) {
+
+    const paper = publications.find(item => item[0] === id);
+
+    if (!paper) return;
+
+    const status =
+        paper[7] !== "Published"
+        ? " (" + paper[7] + ")"
+        : "";
+
+    const citation =
+        paper[4] + ', "' + paper[3] + '," ' +
+        paper[5] + status;
+
+    try {
+
+        await navigator.clipboard.writeText(citation);
+
+        button.textContent = "Copied!";
+
+    } catch (error) {
+
+        button.textContent = "Copy unavailable";
+
+    }
+
+    setTimeout(() => {
+        button.textContent = "Copy Citation";
+    }, 2000);
+
+}
+
+
+/* =========================================
+   AUTOMATIC PUBLICATION COUNTS
+========================================= */
+
+document.getElementById("journal-count").textContent =
+    publications.filter(p => p[1] === "journal").length;
+
+document.getElementById("conference-count").textContent =
+    publications.filter(p => p[1] === "conference").length;
+
+
+/* =========================================
+   CV PUBLICATION LIST
+========================================= */
+
+document.getElementById("cv-publications").innerHTML =
+
+    "<ol>" +
+
+    publications.map(paper => {
+
+        const status =
+            paper[7] !== "Published"
+            ? " (" + escapeHTML(paper[7]) + ")"
+            : "";
+
+        return "<li>" +
+            highlightAuthor(paper[4]) +
+            ', "' + escapeHTML(paper[3]) + '," ' +
+            "<em>" + escapeHTML(paper[5]) + "</em>" +
+            status +
+            "</li>";
+
+    }).join("") +
+
+    "</ol>";
+
+document.getElementById("current-year").textContent =
+    new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
