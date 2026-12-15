@@ -1,11 +1,22 @@
 
+---
+layout: null
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Academic website of Dr. Sagnik Bhattacharyya, researcher in wireless communications.">
-<title>Dr. Sagnik Bhattacharyya | Academic Website</title>
+
+<title>Sagnik Bhattacharyya | Academic Website</title>
+
+<!-- ICON LIBRARIES -->
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.6/css/academicons.min.css">
 
 <style>
 
@@ -49,7 +60,17 @@ button, input {
     font: inherit;
 }
 
-/* Navigation bar */
+button {
+    cursor: pointer;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* =========================================
+   NAVIGATION BAR
+========================================= */
 
 header {
     background: var(--navy);
@@ -61,13 +82,13 @@ header {
 }
 
 .nav-container {
-    max-width: 1450px;
+    max-width: 1500px;
     margin: auto;
-    padding: 18px 35px;
+    padding: 18px 30px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 25px;
+    gap: 20px;
 }
 
 .brand {
@@ -75,6 +96,11 @@ header {
     font-size: 21px;
     font-weight: bold;
     line-height: 1.4;
+    flex-shrink: 0;
+}
+
+.brand:hover {
+    text-decoration: none;
 }
 
 .brand small {
@@ -89,13 +115,13 @@ nav {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 5px;
+    gap: 4px;
 }
 
 nav a {
     color: #dce7f5;
     font-size: 14px;
-    padding: 8px 11px;
+    padding: 8px 10px;
     border-radius: 5px;
     white-space: nowrap;
 }
@@ -107,7 +133,9 @@ nav a.active {
     text-decoration: none;
 }
 
-/* Main layout */
+/* =========================================
+   MAIN LAYOUT
+========================================= */
 
 .layout {
     max-width: 1350px;
@@ -115,15 +143,17 @@ nav a.active {
     padding: 0 30px;
     display: grid;
     grid-template-columns: 250px minmax(0, 1fr);
-    gap: 40px;
+    gap: 35px;
     align-items: start;
 }
 
-/* Profile sidebar */
+/* =========================================
+   PROFILE SIDEBAR
+========================================= */
 
 .sidebar {
     position: sticky;
-    top: 115px;
+    top: 110px;
     padding: 25px 20px;
     background: white;
     border: 1px solid var(--border);
@@ -151,6 +181,7 @@ nav a.active {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center;
 }
 
 .profile-name {
@@ -167,14 +198,10 @@ nav a.active {
 }
 
 .affiliation {
-    font-size: 14px;
+    font-size: 13px;
     line-height: 1.6;
     color: var(--muted);
-}
-
-.location {
-    font-size: 13px;
-    color: var(--muted);
+    margin-top: 8px;
 }
 
 .social-links {
@@ -183,20 +210,44 @@ nav a.active {
     padding-top: 12px;
 }
 
-.social-links a {
+.social-links a,
+.social-links .profile-item {
     display: flex;
-    justify-content: space-between;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 11px;
     padding: 8px 5px;
-    font-size: 14px;
+    font-size: 13px;
+    color: #475569;
+    line-height: 1.5;
     border-radius: 5px;
+}
+
+.social-links i {
+    width: 20px;
+    flex-shrink: 0;
+    text-align: center;
+    font-size: 16px;
+    margin-top: 2px;
 }
 
 .social-links a:hover {
     background: var(--lightblue);
+    color: var(--blue);
     text-decoration: none;
 }
 
-/* Page styling */
+.social-links .fa-linkedin {
+    color: #0077b5;
+}
+
+.social-links .ai-orcid {
+    color: #a6ce39;
+}
+
+/* =========================================
+   GENERAL PAGE STYLING
+========================================= */
 
 main {
     min-width: 0;
@@ -263,7 +314,13 @@ p {
     font-size: 13px;
 }
 
-/* Buttons */
+li {
+    margin-bottom: 8px;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
 
 .button-row {
     display: flex;
@@ -280,7 +337,6 @@ p {
     border: 1px solid var(--blue);
     border-radius: 6px;
     font-size: 14px;
-    cursor: pointer;
 }
 
 .btn.primary {
@@ -295,7 +351,9 @@ p {
     text-decoration: none;
 }
 
-/* Academic statistics */
+/* =========================================
+   ACADEMIC STATISTICS
+========================================= */
 
 .stats {
     display: grid;
@@ -324,7 +382,9 @@ p {
     color: var(--muted);
 }
 
-/* Research tags */
+/* =========================================
+   RESEARCH TAGS
+========================================= */
 
 .tags {
     display: flex;
@@ -341,11 +401,9 @@ p {
     font-size: 13px;
 }
 
-/* News timeline */
-
-.timeline {
-    margin: 20px 0;
-}
+/* =========================================
+   NEWS TIMELINE
+========================================= */
 
 .timeline-item {
     display: grid;
@@ -370,7 +428,9 @@ p {
     font-size: 14px;
 }
 
-/* Research cards */
+/* =========================================
+   RESEARCH CARDS
+========================================= */
 
 .research-grid {
     display: grid;
@@ -401,7 +461,9 @@ p {
     font-weight: bold;
 }
 
-/* Publications */
+/* =========================================
+   PUBLICATIONS
+========================================= */
 
 .publication-controls {
     margin: 25px 0;
@@ -434,7 +496,6 @@ p {
     padding: 8px 14px;
     font-size: 13px;
     border-radius: 5px;
-    cursor: pointer;
 }
 
 .filter-btn.active {
@@ -497,7 +558,6 @@ p {
     font-size: 12px;
     color: var(--blue);
     background: white;
-    cursor: pointer;
 }
 
 .pub-links a:hover,
@@ -506,7 +566,9 @@ p {
     text-decoration: none;
 }
 
-/* Experience and awards */
+/* =========================================
+   EXPERIENCE AND AWARDS
+========================================= */
 
 .entry {
     border-left: 3px solid var(--blue);
@@ -548,7 +610,9 @@ p {
     margin-bottom: 0;
 }
 
-/* Academic service */
+/* =========================================
+   ACADEMIC SERVICE
+========================================= */
 
 table {
     width: 100%;
@@ -572,11 +636,150 @@ th:last-child {
     text-align: center;
 }
 
-li {
-    margin-bottom: 8px;
+/* =========================================
+   PHOTO GALLERY
+========================================= */
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+    margin-bottom: 35px;
 }
 
-/* Footer */
+.gallery-item {
+    display: block;
+    position: relative;
+    overflow: hidden;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--lightblue);
+    aspect-ratio: 4 / 3;
+    cursor: zoom-in;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.06);
+}
+
+.gallery-item .zoom-icon {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background: rgba(20,45,78,0.8);
+    color: white;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.gallery-item:hover .zoom-icon,
+.gallery-item:focus-visible .zoom-icon {
+    opacity: 1;
+}
+
+.gallery-empty {
+    grid-column: 1 / -1;
+    background: #fafbfd;
+    border: 1px dashed #cbd5e1;
+    border-radius: 8px;
+    padding: 30px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.gallery-empty i {
+    display: block;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+/* =========================================
+   FULL-SIZE PHOTO VIEWER
+========================================= */
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.93);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px;
+}
+
+.lightbox img {
+    max-width: 95%;
+    max-height: 85vh;
+    object-fit: contain;
+    border-radius: 5px;
+}
+
+.lightbox-close,
+.lightbox-prev,
+.lightbox-next {
+    position: absolute;
+    color: white;
+    background: rgba(255,255,255,0.12);
+    border: none;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    font-size: 23px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.lightbox-close {
+    top: 20px;
+    right: 20px;
+}
+
+.lightbox-prev {
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.lightbox-next {
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.lightbox button:hover {
+    background: rgba(255,255,255,0.25);
+}
+
+.lightbox-counter {
+    position: absolute;
+    bottom: 20px;
+    color: white;
+    font-size: 14px;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
 
 footer {
     background: var(--navy);
@@ -591,9 +794,12 @@ footer a {
     color: white;
 }
 
-/* Mobile layout */
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
 
-@media (max-width: 1050px) {
+@media (max-width: 1150px) {
+
     .nav-container {
         flex-direction: column;
         align-items: flex-start;
@@ -612,9 +818,11 @@ footer a {
         gap: 20px;
         grid-template-columns: 220px minmax(0, 1fr);
     }
+
 }
 
 @media (max-width: 760px) {
+
     .layout {
         display: block;
         padding: 0 15px;
@@ -624,6 +832,10 @@ footer a {
     .sidebar {
         margin-bottom: 20px;
         text-align: center;
+    }
+
+    .social-links {
+        text-align: left;
     }
 
     main {
@@ -647,6 +859,11 @@ footer a {
         grid-template-columns: 1fr;
     }
 
+    .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
     .stats {
         gap: 8px;
     }
@@ -663,11 +880,45 @@ footer a {
         grid-template-columns: 80px minmax(0, 1fr);
         gap: 10px;
     }
+
+    .lightbox {
+        padding: 35px;
+    }
+
+    .lightbox-prev,
+    .lightbox-next {
+        width: 32px;
+        height: 32px;
+    }
+
+    .lightbox-prev {
+        left: 3px;
+    }
+
+    .lightbox-next {
+        right: 3px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
 }
 
 @media print {
-    header, footer, .sidebar, .button-row {
-        display: none;
+
+    header,
+    footer,
+    .sidebar,
+    .button-row,
+    .lightbox {
+        display: none !important;
     }
 
     body, main {
@@ -684,52 +935,20 @@ footer a {
         border: none;
         padding: 0;
     }
+
 }
 
-</style>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.6/css/academicons.min.css">
-
-<style>
-.social-links a,
-.social-links .profile-item {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 12px;
-    padding: 8px 5px;
-    font-size: 14px;
-    color: #475569;
-    line-height: 1.5;
-}
-
-.social-links i {
-    width: 21px;
-    flex-shrink: 0;
-    text-align: center;
-    font-size: 17px;
-}
-
-.social-links a:hover {
-    color: #235a9f;
-    background: #eaf0f8;
-    text-decoration: none;
-}
-
-.social-links .fa-linkedin {
-    color: #0077b5;
-}
-
-.social-links .ai-orcid {
-    color: #a6ce39;
-}
 </style>
 </head>
 
 <body>
 
+<!-- =====================================
+     NAVIGATION
+====================================== -->
+
 <header>
+
     <div class="nav-container">
 
         <a class="brand" href="#home">
@@ -738,6 +957,7 @@ footer a {
         </a>
 
         <nav aria-label="Main navigation">
+
             <a href="#home" data-page="home">Home</a>
             <a href="#news" data-page="news">News</a>
             <a href="#research" data-page="research">Research</a>
@@ -745,25 +965,33 @@ footer a {
             <a href="#experience" data-page="experience">Experience</a>
             <a href="#awards" data-page="awards">Awards</a>
             <a href="#service" data-page="service">Academic Service</a>
+            <a href="#gallery" data-page="gallery">Gallery</a>
             <a href="#cv" data-page="cv">CV</a>
+
         </nav>
 
     </div>
+
 </header>
 
 <div class="layout">
 
-<!-- PROFILE SIDEBAR -->
+<!-- =====================================
+     PROFILE SIDEBAR
+====================================== -->
 
 <aside class="sidebar">
 
     <div class="profile-photo">
+
         <span id="initials">SB</span>
+
         <img src="profile.jpg"
              alt="Sagnik Bhattacharyya"
              hidden
              onload="this.hidden=false;document.getElementById('initials').hidden=true;"
              onerror="this.hidden=true;">
+
     </div>
 
     <div class="profile-name">
@@ -775,38 +1003,81 @@ footer a {
     </div>
 
     <p class="affiliation">
-        Intelligent Wireless Communication Lab (i-Wic Lab)<br><br>
-        Institute of Communications Engineering<br>
-        National Sun Yat-sen University
-    </p>
-
-    <p class="location">
-        Kaohsiung, Taiwan
+        Institute of Communications Engineering
     </p>
 
     <div class="social-links">
 
+        <div class="profile-item">
+            <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+            <span>Kaohsiung, Taiwan</span>
+        </div>
+
+        <div class="profile-item">
+            <i class="fa-solid fa-building-columns" aria-hidden="true"></i>
+            <span>National Sun Yat-sen University</span>
+        </div>
+
+        <div class="profile-item">
+            <i class="fa-solid fa-flask" aria-hidden="true"></i>
+            <span>Intelligent Wireless Communication Lab (i-Wic Lab)</span>
+        </div>
+
+        <div class="profile-item">
+            <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+            <span>IIT Ropar (Ph.D.)</span>
+        </div>
+
         <a href="mailto:sagnikbhattacharyya95@gmail.com">
-            Email <span>↗</span>
+            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+            <span>Email</span>
         </a>
 
         <a href="https://scholar.google.com/citations?user=uNsHncYAAAAJ&hl=en"
            target="_blank" rel="noopener">
-            Google Scholar <span>↗</span>
+
+            <i class="ai ai-google-scholar" aria-hidden="true"></i>
+            <span>Google Scholar</span>
+
         </a>
+
+        <!--
+        Add your arXiv profile URL here later.
+
+        <a href="YOUR_ARXIV_URL" target="_blank" rel="noopener">
+            <i class="ai ai-arxiv" aria-hidden="true"></i>
+            <span>arXiv</span>
+        </a>
+        -->
+
+        <!--
+        Add your ORCID profile URL here later.
+
+        <a href="YOUR_ORCID_URL" target="_blank" rel="noopener">
+            <i class="ai ai-orcid" aria-hidden="true"></i>
+            <span>ORCID</span>
+        </a>
+        -->
 
         <a href="https://www.linkedin.com/in/sagnik-bhattacharyya-70614811b/"
            target="_blank" rel="noopener">
-            LinkedIn <span>↗</span>
+
+            <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+            <span>LinkedIn</span>
+
         </a>
 
         <a href="https://github.com/sagnik-bhattacharyya"
            target="_blank" rel="noopener">
-            GitHub <span>↗</span>
+
+            <i class="fa-brands fa-github" aria-hidden="true"></i>
+            <span>GitHub</span>
+
         </a>
 
         <a href="#cv">
-            Curriculum Vitae <span>→</span>
+            <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+            <span>Curriculum Vitae</span>
         </a>
 
     </div>
@@ -815,11 +1086,15 @@ footer a {
 
 <main>
 
-<!-- HOME PAGE -->
+<!-- =====================================
+     HOME PAGE
+====================================== -->
 
 <section class="page active" id="home">
 
-    <div class="eyebrow">Welcome to my academic website</div>
+    <div class="eyebrow">
+        Welcome to my academic website
+    </div>
 
     <h1>About Me</h1>
 
@@ -856,12 +1131,17 @@ footer a {
     </p>
 
     <div class="button-row">
+
         <a href="#publications" class="btn primary">
-            Explore Publications →
+            Explore Publications
+            <i class="fa-solid fa-arrow-right"></i>
         </a>
+
         <a href="#cv" class="btn">
+            <i class="fa-solid fa-file-pdf"></i>
             View CV
         </a>
+
     </div>
 
     <div class="stats">
@@ -891,6 +1171,7 @@ footer a {
     <h2>Research Interests</h2>
 
     <div class="tags">
+
         <span>Next-Generation Wireless Networks</span>
         <span>Pinching Antenna Systems</span>
         <span>Environment Division Multiple Access</span>
@@ -902,21 +1183,27 @@ footer a {
         <span>Cooperative Communications</span>
         <span>SWIPT and Energy Harvesting</span>
         <span>SDR and USRP Testbeds</span>
+
     </div>
 
     <h2>Recent News</h2>
 
     <div id="recent-news"></div>
 
-    <a href="#news">View all news →</a>
+    <p>
+        <a href="#news">View all news →</a>
+    </p>
 
 </section>
 
-<!-- NEWS PAGE -->
+<!-- =====================================
+     NEWS PAGE
+====================================== -->
 
 <section class="page" id="news">
 
     <div class="eyebrow">Academic updates</div>
+
     <h1>News</h1>
 
     <p>
@@ -928,11 +1215,14 @@ footer a {
 
 </section>
 
-<!-- RESEARCH PAGE -->
+<!-- =====================================
+     RESEARCH PAGE
+====================================== -->
 
 <section class="page" id="research">
 
     <div class="eyebrow">Research overview</div>
+
     <h1>Research</h1>
 
     <p class="intro">
@@ -944,8 +1234,11 @@ footer a {
     <div class="research-grid">
 
         <article class="research-card">
+
             <span class="research-number">01</span>
+
             <h3>Emerging Antenna Architectures</h3>
+
             <p>
                 Pinching antenna systems (PASS), segmented
                 waveguide antenna architectures (SWAN), and
@@ -953,59 +1246,80 @@ footer a {
                 for flexible wireless connectivity and
                 interference management.
             </p>
+
         </article>
 
         <article class="research-card">
+
             <span class="research-number">02</span>
+
             <h3>Advanced Multiple Access</h3>
+
             <p>
                 Rate-splitting multiple access (RSMA),
                 non-orthogonal multiple access (NOMA),
                 quadrature-domain multiple access, and
                 split-packet interference management.
             </p>
+
         </article>
 
         <article class="research-card">
+
             <span class="research-number">03</span>
+
             <h3>Physical Layer Security</h3>
+
             <p>
                 Secrecy performance, covert communications,
                 and interference-aware secure transmission
                 strategies for next-generation wireless networks.
             </p>
+
         </article>
 
         <article class="research-card">
+
             <span class="research-number">04</span>
+
             <h3>Integrated Sensing and Communication</h3>
+
             <p>
                 Joint sensing and communication using
                 advanced multiple-access techniques and
                 reconfigurable antenna architectures.
             </p>
+
         </article>
 
         <article class="research-card">
+
             <span class="research-number">05</span>
+
             <h3>Cooperative Communications</h3>
+
             <p>
                 Multi-user cooperation, network-coded
                 cooperation, UAV-assisted communications,
                 vehicular networks, and finite blocklength
                 communication systems.
             </p>
+
         </article>
 
         <article class="research-card">
+
             <span class="research-number">06</span>
+
             <h3>Experimental Wireless Communications</h3>
+
             <p>
                 Hardware prototyping and experimental
                 validation using software-defined radios,
                 USRP testbeds, and practical signal
                 processing frameworks.
             </p>
+
         </article>
 
     </div>
@@ -1020,30 +1334,38 @@ footer a {
     </p>
 
     <div class="button-row">
+
         <a href="#publications" class="btn primary">
             Related Publications →
         </a>
+
     </div>
 
 </section>
 
-<!-- PUBLICATIONS PAGE -->
+<!-- =====================================
+     PUBLICATIONS PAGE
+====================================== -->
 
 <section class="page" id="publications">
 
     <div class="eyebrow">Research output</div>
+
     <h1>Publications</h1>
 
     <p>
-        Journal articles, conference papers, book chapters,
-        and patent applications.
+        Journal articles, conference papers, preprints,
+        book chapters, and patent applications.
     </p>
 
     <a href="https://scholar.google.com/citations?user=uNsHncYAAAAJ&hl=en"
        class="btn"
        target="_blank"
        rel="noopener">
+
+        <i class="ai ai-google-scholar"></i>
         View Google Scholar Profile ↗
+
     </a>
 
     <div class="publication-controls">
@@ -1090,17 +1412,23 @@ footer a {
 
 </section>
 
-<!-- EXPERIENCE PAGE -->
+<!-- =====================================
+     EXPERIENCE PAGE
+====================================== -->
 
 <section class="page" id="experience">
 
     <div class="eyebrow">Academic journey</div>
+
     <h1>Experience & Education</h1>
 
     <h2>Professional Experience</h2>
 
     <div class="entry">
-        <div class="entry-date">August 2026 – Present</div>
+
+        <div class="entry-date">
+            August 2026 – Present
+        </div>
 
         <h3>Postdoctoral Scholar</h3>
 
@@ -1112,10 +1440,14 @@ footer a {
         <p>Institute of Communications Engineering</p>
         <p>Intelligent Wireless Communication Lab (i-Wic Lab)</p>
         <p>Lab Director: Prof. Keshav Singh</p>
+
     </div>
 
     <div class="entry">
-        <div class="entry-date">February 2026 – July 2026</div>
+
+        <div class="entry-date">
+            February 2026 – July 2026
+        </div>
 
         <h3>Research Assistant</h3>
 
@@ -1127,6 +1459,7 @@ footer a {
         <p>Institute of Communications Engineering</p>
         <p>Intelligent Wireless Communication Lab (i-Wic Lab)</p>
         <p>Lab Director: Prof. Keshav Singh</p>
+
     </div>
 
     <h2>Education</h2>
@@ -1196,61 +1529,89 @@ footer a {
 
 </section>
 
-<!-- AWARDS PAGE -->
+<!-- =====================================
+     AWARDS PAGE
+====================================== -->
 
 <section class="page" id="awards">
 
     <div class="eyebrow">Honours and recognition</div>
+
     <h1>Awards & Achievements</h1>
 
     <div class="award">
+
         <div class="entry-date">2022 – 2025</div>
-        <h3>Prime Minister's Research Fellowship (PMRF)</h3>
+
+        <h3>
+            <i class="fa-solid fa-award"></i>
+            Prime Minister's Research Fellowship (PMRF)
+        </h3>
+
         <p>
             Prestigious doctoral research fellowship awarded
             in India.
         </p>
+
     </div>
 
     <div class="award">
+
         <div class="entry-date">2018 – 2021</div>
-        <h3>MHRD Fellowship</h3>
+
+        <h3>
+            <i class="fa-solid fa-award"></i>
+            MHRD Fellowship
+        </h3>
+
         <p>
             Ministry of Human Resource Development Fellowship
             during M.S. (Research) at IIT Ropar.
         </p>
+
     </div>
 
     <div class="award">
+
         <div class="entry-date">2018</div>
+
         <h3>Graduate Aptitude Test in Engineering (GATE)</h3>
+
         <p>Qualified with 94.7 percentile.</p>
+
     </div>
 
     <div class="award">
+
         <div class="entry-date">2017</div>
+
         <h3>Engineering Olympiad</h3>
+
         <p>Certificate of Merit.</p>
+
     </div>
 
 </section>
 
-<!-- ACADEMIC SERVICE PAGE -->
+<!-- =====================================
+     ACADEMIC SERVICE PAGE
+====================================== -->
 
 <section class="page" id="service">
 
     <div class="eyebrow">Professional contributions</div>
+
     <h1>Academic Service</h1>
 
     <div class="stats">
 
         <div class="stat">
-            <strong>37</strong>
+            <strong id="review-count">37</strong>
             <span>Journal Reviews</span>
         </div>
 
         <div class="stat">
-            <strong>12</strong>
+            <strong id="review-journals">12</strong>
             <span>Journals Reviewed</span>
         </div>
 
@@ -1266,114 +1627,103 @@ footer a {
     <table>
 
         <thead>
+
             <tr>
                 <th>Journal</th>
                 <th>Reviews</th>
             </tr>
+
         </thead>
 
-        <tbody>
-
-            <tr>
-                <td>IEEE Transactions on Wireless Communications</td>
-                <td>4</td>
-            </tr>
-
-            <tr>
-                <td>IEEE Transactions on Communications</td>
-                <td>4</td>
-            </tr>
-
-            <tr>
-                <td>IEEE Transactions on Vehicular Technology</td>
-                <td>11</td>
-            </tr>
-
-            <tr>
-                <td>IEEE Wireless Communications Letters</td>
-                <td>6</td>
-            </tr>
-
-            <tr>
-                <td>IEEE Communications Letters</td>
-                <td>2</td>
-            </tr>
-
-            <tr>
-                <td>IEEE Transactions on Network Science and Engineering</td>
-                <td>3</td>
-            </tr>
-
-            <tr>
-                <td>IEEE Journal on Selected Areas in Communications</td>
-                <td>1</td>
-            </tr>
-
-            <tr>
-                <td>IEEE Transactions on Consumer Electronics</td>
-                <td>1</td>
-            </tr>
-
-            <tr>
-                <td>IEEE Internet of Things Journal</td>
-                <td>2</td>
-            </tr>
-
-            <tr>
-                <td>IEEE Transactions on Broadcasting</td>
-                <td>1</td>
-            </tr>
-
-            <tr>
-                <td>IEEE Journal of Selected Topics in Signal Processing</td>
-                <td>1</td>
-            </tr>
-
-            <tr>
-                <td>Telecommunication Systems</td>
-                <td>1</td>
-            </tr>
-
-        </tbody>
+        <tbody id="review-table"></tbody>
 
     </table>
 
     <h2>Conference Reviewing</h2>
 
     <ul>
+
         <li>IEEE International Conference on Communications (ICC), 2022</li>
+
         <li>IEEE Global Communications Conference (GLOBECOM), 2026</li>
+
         <li>IEEE Wireless Communications and Networking Conference (WCNC), 2025</li>
+
         <li>IEEE Military Communications Conference (MILCOM), 2026</li>
+
         <li>IEEE Vehicular Technology Conference (VTC), 2023</li>
+
         <li>National Conference on Communications (NCC), 2022 and 2023</li>
+
         <li>IEEE Consumer Communications and Networking Conference (CCNC), 2022</li>
+
         <li>IEEE Delhi Section Conference (DELCON), 2026</li>
+
     </ul>
 
     <h2>Leadership Roles</h2>
 
     <div class="entry">
+
         <div class="entry-date">2022 – 2024</div>
+
         <h3>Student Branch Vice-Chair</h3>
+
         <p>IEEE Student Chapter, IIT Ropar</p>
+
     </div>
 
     <div class="entry">
+
         <div class="entry-date">2021 – 2022</div>
+
         <h3>Student Branch Chair</h3>
+
         <p>IEEE Student Chapter, IIT Ropar</p>
+
     </div>
 
     <div class="entry">
+
         <div class="entry-date">2021 – 2024</div>
+
         <h3>President</h3>
+
         <p>Research Scholars' Forum, IIT Ropar</p>
+
     </div>
 
 </section>
 
-<!-- CV PAGE -->
+<!-- =====================================
+     PHOTO GALLERY PAGE
+====================================== -->
+
+<section class="page" id="gallery">
+
+    <div class="eyebrow">Academic journey and beyond</div>
+
+    <h1>Photo Gallery</h1>
+
+    <h2>
+        <i class="fa-solid fa-chalkboard-user"></i>
+        Conferences & Workshops
+    </h2>
+
+    <div class="gallery-grid" id="conference-gallery"></div>
+
+    <h2>
+        <i class="fa-solid fa-images"></i>
+        Other Activities
+    </h2>
+
+    <div class="gallery-grid" id="activities-gallery"></div>
+
+</section>
+
+<!-- =====================================
+     CV PAGE
+====================================== -->
 
 <section class="page" id="cv">
 
@@ -1397,14 +1747,15 @@ footer a {
     <div class="button-row">
 
         <button class="btn primary" onclick="window.print()">
+            <i class="fa-solid fa-print"></i>
             Print / Save CV Summary as PDF
         </button>
 
         <!--
-        After uploading a public version of your CV,
-        remove the comment markers around the link below.
+        Upload a public CV.pdf and uncomment this link.
 
         <a href="CV.pdf" class="btn" download>
+            <i class="fa-solid fa-download"></i>
             Download Full CV
         </a>
         -->
@@ -1423,20 +1774,29 @@ footer a {
     <h2>Professional Experience</h2>
 
     <div class="entry">
+
         <div class="entry-date">August 2026 – Present</div>
+
         <h3>Postdoctoral Scholar</h3>
+
         <p>National Sun Yat-sen University, Taiwan</p>
+
     </div>
 
     <div class="entry">
+
         <div class="entry-date">February – July 2026</div>
+
         <h3>Research Assistant</h3>
+
         <p>National Sun Yat-sen University, Taiwan</p>
+
     </div>
 
     <h2>Education</h2>
 
     <ul>
+
         <li>
             Ph.D., Wireless Communications,
             IIT Ropar, 2021–2026.
@@ -1451,6 +1811,7 @@ footer a {
             B.Tech., Electronics and Communication Engineering,
             Techno Main Salt Lake, 2014–2018.
         </li>
+
     </ul>
 
     <h2>Research Publications</h2>
@@ -1460,42 +1821,128 @@ footer a {
     <h2>Selected Awards</h2>
 
     <ul>
+
         <li>Prime Minister's Research Fellowship, 2022–2025.</li>
+
         <li>MHRD Fellowship, 2018–2021.</li>
+
         <li>GATE Qualified, 94.7 percentile, 2018.</li>
+
         <li>Engineering Olympiad Certificate of Merit, 2017.</li>
+
     </ul>
 
     <h2>Academic Service</h2>
 
-    <p>
-        Reviewer for 12 journals and eight conference series.
-        Completed 37 journal manuscript reviews as recorded
-        in the supplied CV.
-    </p>
+    <p id="cv-review-summary"></p>
 
 </section>
 
 </main>
 </div>
 
+<!-- =====================================
+     PHOTO LIGHTBOX
+====================================== -->
+
+<div class="lightbox"
+     id="lightbox"
+     role="dialog"
+     aria-modal="true"
+     aria-label="Enlarged gallery photograph"
+     hidden>
+
+    <button class="lightbox-close"
+            id="lightbox-close"
+            aria-label="Close photograph">
+
+        <i class="fa-solid fa-xmark"></i>
+
+    </button>
+
+    <button class="lightbox-prev"
+            id="lightbox-prev"
+            aria-label="Previous photograph">
+
+        <i class="fa-solid fa-chevron-left"></i>
+
+    </button>
+
+    <img id="lightbox-image" alt="Enlarged gallery photograph">
+
+    <button class="lightbox-next"
+            id="lightbox-next"
+            aria-label="Next photograph">
+
+        <i class="fa-solid fa-chevron-right"></i>
+
+    </button>
+
+    <div class="lightbox-counter" id="lightbox-counter"></div>
+
+</div>
+
+<!-- =====================================
+     FOOTER
+====================================== -->
+
 <footer>
+
     &copy; <span id="current-year">2026</span>
     Sagnik Bhattacharyya.
+
     &nbsp; | &nbsp;
+
     <a href="mailto:sagnikbhattacharyya95@gmail.com">
+        <i class="fa-solid fa-envelope"></i>
         Contact
     </a>
+
 </footer>
+
+<!-- =====================================
+     AUTOMATIC GALLERY IMAGE DISCOVERY
+     Do not remove this section.
+====================================== -->
+
+{% assign image_extensions = ".jpg,.jpeg,.png,.webp,.gif,.avif" | split: "," %}
+
+<div id="gallery-image-source" hidden>
+
+    {% assign sorted_files = site.static_files | sort: "path" %}
+
+    {% for image in sorted_files %}
+
+        {% assign extension = image.extname | downcase %}
+
+        {% if image_extensions contains extension %}
+
+            {% if image.path contains "/gallery/conferences/" %}
+
+                <span data-category="conferences"
+                      data-src="{{ image.path | relative_url | escape }}">
+                </span>
+
+            {% elsif image.path contains "/gallery/other-activities/" %}
+
+                <span data-category="activities"
+                      data-src="{{ image.path | relative_url | escape }}">
+                </span>
+
+            {% endif %}
+
+        {% endif %}
+
+    {% endfor %}
+
+</div>
 
 <script>
 
 /* =========================================
    NEWS DATABASE
 
-   Add new announcements at the top.
-   The homepage will automatically display
-   the first four announcements.
+   Add future news items at the top.
 ========================================= */
 
 const news = [
@@ -1557,8 +2004,6 @@ const news = [
    Format:
    ID, Category, Year, Title, Authors,
    Publication details, URL, Status
-
-   Add new papers here.
 ========================================= */
 
 const publications = [
@@ -1578,7 +2023,7 @@ const publications = [
         "J12", "journal", 2026,
         "Design, Prototyping, and Experimental Validation for Quadrature NOMA",
         "S. Bhattacharyya, S. Kumar, G. Rathi, S. Darshi, K. Singh, and Z. Ding",
-        "IEEE Transactions on Vehicular Technology, pp. 1–14. CV lists Oct. 2025 and publication year 2026.",
+        "IEEE Transactions on Vehicular Technology, pp. 1–14, 2026.",
         "https://ieeexplore.ieee.org/document/11749614",
         "Published"
     ],
@@ -1765,6 +2210,9 @@ const publications = [
         "Published"
     ],
 
+    // PREPRINTS
+    // Add additional preprints here later.
+
     // BOOK CHAPTERS
 
     [
@@ -1791,6 +2239,41 @@ const publications = [
 
 
 /* =========================================
+   JOURNAL REVIEW DATABASE
+
+   Update the review counts here.
+========================================= */
+
+const reviews = [
+
+    ["IEEE Transactions on Wireless Communications", 4],
+
+    ["IEEE Transactions on Communications", 4],
+
+    ["IEEE Transactions on Vehicular Technology", 11],
+
+    ["IEEE Wireless Communications Letters", 6],
+
+    ["IEEE Communications Letters", 2],
+
+    ["IEEE Transactions on Network Science and Engineering", 3],
+
+    ["IEEE Journal on Selected Areas in Communications", 1],
+
+    ["IEEE Transactions on Consumer Electronics", 1],
+
+    ["IEEE Internet of Things Journal", 2],
+
+    ["IEEE Transactions on Broadcasting", 1],
+
+    ["IEEE Journal of Selected Topics in Signal Processing", 1],
+
+    ["Telecommunication Systems", 1]
+
+];
+
+
+/* =========================================
    PAGE NAVIGATION
 ========================================= */
 
@@ -1806,6 +2289,7 @@ function showPage() {
         "experience",
         "awards",
         "service",
+        "gallery",
         "cv"
     ];
 
@@ -1814,7 +2298,12 @@ function showPage() {
         : "home";
 
     document.querySelectorAll(".page").forEach(page => {
-        page.classList.toggle("active", page.id === currentPage);
+
+        page.classList.toggle(
+            "active",
+            page.id === currentPage
+        );
+
     });
 
     document.querySelectorAll("nav a").forEach(link => {
@@ -1824,9 +2313,13 @@ function showPage() {
         link.classList.toggle("active", isActive);
 
         if (isActive) {
+
             link.setAttribute("aria-current", "page");
+
         } else {
+
             link.removeAttribute("aria-current");
+
         }
 
     });
@@ -1837,7 +2330,10 @@ function showPage() {
     document.title =
         activeHeading.textContent + " | Sagnik Bhattacharyya";
 
-    window.scrollTo(0, 0);
+    window.scrollTo({
+        top: 0,
+        behavior: "instant"
+    });
 
 }
 
@@ -1869,7 +2365,6 @@ function escapeHTML(text) {
 function renderNews(items, target) {
 
     document.getElementById(target).innerHTML =
-        '<div class="timeline">' +
 
         items.map(item => `
 
@@ -1880,15 +2375,16 @@ function renderNews(items, target) {
                 </div>
 
                 <div>
+
                     <h3>${escapeHTML(item.title)}</h3>
+
                     <p>${escapeHTML(item.description)}</p>
+
                 </div>
 
             </div>
 
-        `).join("") +
-
-        '</div>';
+        `).join("");
 
 }
 
@@ -1904,11 +2400,13 @@ renderNews(news, "all-news");
 let activeFilter = "all";
 
 const categoryNames = {
+
     journal: "Journal",
     conference: "Conference",
     preprint: "Preprint",
     chapter: "Book Chapter",
     patent: "Patent"
+
 };
 
 function highlightAuthor(authors) {
@@ -1942,11 +2440,13 @@ function renderPublications() {
     });
 
     const groups = [
+
         ["journal", "Journal Publications"],
         ["conference", "Conference Publications"],
         ["preprint", "Preprints"],
         ["chapter", "Book Chapters"],
         ["patent", "Patent Applications"]
+
     ];
 
     let content = "";
@@ -1970,17 +2470,26 @@ function renderPublications() {
                 status === "Accepted" ? " accepted" : "";
 
             const statusLabel =
+
                 status !== "Published"
+
                 ? `<span class="pub-label${statusClass}">
                        ${escapeHTML(status)}
                    </span>`
+
                 : "";
 
-            const paperLink =
-                url
+            const paperLink = url
+
                 ? `<a href="${escapeHTML(url)}"
                       target="_blank"
-                      rel="noopener">Paper ↗</a>`
+                      rel="noopener">
+
+                      <i class="fa-solid fa-file-lines"></i>
+                      Paper ↗
+
+                   </a>`
+
                 : "";
 
             content += `
@@ -1991,7 +2500,9 @@ function renderPublications() {
                         ${categoryNames[type]}
                     </span>
 
-                    <span class="pub-label">${year}</span>
+                    <span class="pub-label">
+                        ${year}
+                    </span>
 
                     ${statusLabel}
 
@@ -2011,9 +2522,11 @@ function renderPublications() {
 
                         ${paperLink}
 
-                        <button
-                            onclick="copyCitation('${id}', this)">
+                        <button onclick="copyCitation('${id}', this)">
+
+                            <i class="fa-regular fa-copy"></i>
                             Copy Citation
+
                         </button>
 
                     </div>
@@ -2080,8 +2593,11 @@ async function copyCitation(id, button) {
     if (!paper) return;
 
     const status =
+
         paper[7] !== "Published"
+
         ? " (" + paper[7] + ")"
+
         : "";
 
     const citation =
@@ -2101,7 +2617,10 @@ async function copyCitation(id, button) {
     }
 
     setTimeout(() => {
-        button.textContent = "Copy Citation";
+
+        button.innerHTML =
+            '<i class="fa-regular fa-copy"></i> Copy Citation';
+
     }, 2000);
 
 }
@@ -2119,6 +2638,41 @@ document.getElementById("conference-count").textContent =
 
 
 /* =========================================
+   JOURNAL REVIEW COUNTS
+========================================= */
+
+const totalReviews = reviews.reduce(
+    (total, journal) => total + journal[1], 0
+);
+
+document.getElementById("review-count").textContent =
+    totalReviews;
+
+document.getElementById("review-journals").textContent =
+    reviews.length;
+
+document.getElementById("review-table").innerHTML =
+    reviews.map(journal => `
+
+        <tr>
+
+            <td>${escapeHTML(journal[0])}</td>
+
+            <td>${journal[1]}</td>
+
+        </tr>
+
+    `).join("");
+
+document.getElementById("cv-review-summary").textContent =
+
+    "Reviewer for " + reviews.length +
+    " journals and eight conference series. " +
+    "Completed " + totalReviews +
+    " journal manuscript reviews as currently listed.";
+
+
+/* =========================================
    CV PUBLICATION LIST
 ========================================= */
 
@@ -2129,20 +2683,320 @@ document.getElementById("cv-publications").innerHTML =
     publications.map(paper => {
 
         const status =
+
             paper[7] !== "Published"
+
             ? " (" + escapeHTML(paper[7]) + ")"
+
             : "";
 
         return "<li>" +
+
             highlightAuthor(paper[4]) +
+
             ', "' + escapeHTML(paper[3]) + '," ' +
+
             "<em>" + escapeHTML(paper[5]) + "</em>" +
+
             status +
+
             "</li>";
 
     }).join("") +
 
     "</ol>";
+
+
+/* =========================================
+   AUTOMATIC PHOTO GALLERY
+========================================= */
+
+const galleryPhotos = {
+
+    conferences: [],
+    activities: []
+
+};
+
+document.querySelectorAll(
+    "#gallery-image-source [data-category]"
+).forEach(item => {
+
+    const category = item.dataset.category;
+
+    const src = item.dataset.src;
+
+    if (galleryPhotos[category]) {
+
+        galleryPhotos[category].push(src);
+
+    }
+
+});
+
+function renderGallery(category, target) {
+
+    const container = document.getElementById(target);
+
+    const photos = galleryPhotos[category];
+
+    container.replaceChildren();
+
+    if (photos.length === 0) {
+
+        container.innerHTML = `
+
+            <div class="gallery-empty">
+
+                <i class="fa-regular fa-images"></i>
+
+                Photographs will be added soon.
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+    photos.forEach((src, index) => {
+
+        const button = document.createElement("button");
+
+        button.className = "gallery-item";
+
+        button.type = "button";
+
+        button.setAttribute(
+            "aria-label",
+            "Enlarge photograph " + (index + 1)
+        );
+
+        const img = document.createElement("img");
+
+        img.src = src;
+
+        img.loading = "lazy";
+
+        img.decoding = "async";
+
+        img.alt =
+
+            category === "conferences"
+
+            ? "Conference and workshop photograph " + (index + 1)
+
+            : "Other activities photograph " + (index + 1);
+
+        const icon = document.createElement("span");
+
+        icon.className = "zoom-icon";
+
+        icon.innerHTML =
+
+            '<i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i>';
+
+        button.appendChild(img);
+
+        button.appendChild(icon);
+
+        button.addEventListener("click", () => {
+
+            openLightbox(category, index, button);
+
+        });
+
+        container.appendChild(button);
+
+    });
+
+}
+
+renderGallery("conferences", "conference-gallery");
+
+renderGallery("activities", "activities-gallery");
+
+
+/* =========================================
+   FULL-SIZE PHOTO VIEWER
+========================================= */
+
+let currentGallery = [];
+
+let currentPhotoIndex = 0;
+
+let previousFocus = null;
+
+let previousOverflow = "";
+
+const lightbox = document.getElementById("lightbox");
+
+const lightboxImage = document.getElementById("lightbox-image");
+
+const lightboxClose = document.getElementById("lightbox-close");
+
+const lightboxPrev = document.getElementById("lightbox-prev");
+
+const lightboxNext = document.getElementById("lightbox-next");
+
+function openLightbox(category, index, trigger) {
+
+    currentGallery = galleryPhotos[category];
+
+    currentPhotoIndex = index;
+
+    previousFocus = trigger;
+
+    previousOverflow = document.body.style.overflow;
+
+    lightbox.hidden = false;
+
+    document.body.style.overflow = "hidden";
+
+    updateLightbox();
+
+    lightboxClose.focus();
+
+}
+
+function updateLightbox() {
+
+    if (currentGallery.length === 0) return;
+
+    lightboxImage.src =
+        currentGallery[currentPhotoIndex];
+
+    document.getElementById("lightbox-counter").textContent =
+
+        (currentPhotoIndex + 1) +
+
+        " / " +
+
+        currentGallery.length;
+
+    lightboxPrev.hidden = currentGallery.length < 2;
+
+    lightboxNext.hidden = currentGallery.length < 2;
+
+}
+
+function changePhoto(direction) {
+
+    if (currentGallery.length === 0) return;
+
+    currentPhotoIndex =
+
+        (currentPhotoIndex +
+         direction +
+         currentGallery.length) %
+
+        currentGallery.length;
+
+    updateLightbox();
+
+}
+
+function closeLightbox() {
+
+    lightbox.hidden = true;
+
+    document.body.style.overflow = previousOverflow;
+
+    lightboxImage.removeAttribute("src");
+
+    if (previousFocus) {
+
+        previousFocus.focus();
+
+    }
+
+}
+
+lightboxClose.addEventListener("click", closeLightbox);
+
+lightboxPrev.addEventListener("click", () => {
+
+    changePhoto(-1);
+
+});
+
+lightboxNext.addEventListener("click", () => {
+
+    changePhoto(1);
+
+});
+
+lightbox.addEventListener("click", event => {
+
+    if (event.target === lightbox) {
+
+        closeLightbox();
+
+    }
+
+});
+
+document.addEventListener("keydown", event => {
+
+    if (lightbox.hidden) return;
+
+    if (event.key === "Escape") {
+
+        closeLightbox();
+
+    }
+
+    if (event.key === "ArrowLeft") {
+
+        event.preventDefault();
+
+        changePhoto(-1);
+
+    }
+
+    if (event.key === "ArrowRight") {
+
+        event.preventDefault();
+
+        changePhoto(1);
+
+    }
+
+    if (event.key === "Tab") {
+
+        const controls = [
+            lightboxClose,
+            lightboxPrev,
+            lightboxNext
+        ].filter(button => !button.hidden);
+
+        const first = controls[0];
+
+        const last = controls[controls.length - 1];
+
+        if (event.shiftKey && document.activeElement === first) {
+
+            event.preventDefault();
+
+            last.focus();
+
+        } else if (!event.shiftKey && document.activeElement === last) {
+
+            event.preventDefault();
+
+            first.focus();
+
+        }
+
+    }
+
+});
+
+
+/* =========================================
+   AUTOMATIC COPYRIGHT YEAR
+========================================= */
 
 document.getElementById("current-year").textContent =
     new Date().getFullYear();
