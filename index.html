@@ -1,12 +1,19 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Academic website of Dr. Sagnik Bhattacharyya, researcher in wireless communications.">
+<meta name="description" content="Academic homepage of Sagnik Bhattacharyya, Ph.D., researcher in wireless communications.">
+
+<title>Sagnik Bhattacharyya | Homepage</title>
+
+<!-- BROWSER TAB ICON -->
+
 <link rel="icon" type="image/jpeg" href="profile.jpg">
-<title>Sagnik Bhattacharyya | Academic Website</title>
+<link rel="apple-touch-icon" href="profile.jpg">
 
 <!-- ICON LIBRARIES -->
 
@@ -15,6 +22,10 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.6/css/academicons.min.css">
 
 <style>
+
+/* =========================================
+   GLOBAL DESIGN
+========================================= */
 
 :root {
     --navy: #142d4e;
@@ -33,6 +44,7 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 100px;
 }
 
 body {
@@ -64,8 +76,19 @@ button {
     display: none !important;
 }
 
+img {
+    max-width: 100%;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 3px solid #7ba9df;
+    outline-offset: 3px;
+}
+
 /* =========================================
-   NAVIGATION BAR
+   SINGLE-ROW NAVIGATION BAR
 ========================================= */
 
 header {
@@ -74,11 +97,11 @@ header {
     position: sticky;
     top: 0;
     z-index: 100;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.10);
 }
 
 .nav-container {
-    max-width: 1500px;
+    max-width: 1350px;
     margin: auto;
     padding: 18px 30px;
     display: flex;
@@ -89,44 +112,106 @@ header {
 
 .brand {
     color: white;
-    font-size: 21px;
+    font-size: 20px;
     font-weight: bold;
-    line-height: 1.4;
-    flex-shrink: 0;
+    white-space: nowrap;
 }
 
 .brand:hover {
     text-decoration: none;
 }
 
-.brand small {
-    display: block;
-    font-size: 10px;
-    font-weight: normal;
-    letter-spacing: 2px;
-    color: #b9cde5;
-}
-
-nav {
+.navigation {
     display: flex;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 4px;
+    justify-content: flex-end;
+    gap: 12px;
 }
 
-nav a {
-    color: #dce7f5;
-    font-size: 14px;
-    padding: 8px 10px;
+.primary-nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 8px;
+}
+
+.primary-nav a {
+    color: #e2eaf5;
+    font-size: 15px;
+    padding: 8px 12px;
     border-radius: 5px;
     white-space: nowrap;
 }
 
-nav a:hover,
-nav a.active {
-    background: rgba(255,255,255,0.15);
+.primary-nav a:hover,
+.primary-nav a.active {
     color: white;
+    background: rgba(255,255,255,0.14);
     text-decoration: none;
+}
+
+.menu-wrapper {
+    position: relative;
+}
+
+.menu-toggle {
+    color: white;
+    background: rgba(255,255,255,0.15);
+    border: none;
+    border-radius: 5px;
+    width: 43px;
+    height: 43px;
+    font-size: 21px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.menu-toggle:hover {
+    background: rgba(255,255,255,0.25);
+}
+
+.dropdown-menu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 12px);
+    width: 225px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.dropdown-menu a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--navy);
+    font-size: 14px;
+    padding: 11px 12px;
+    border-radius: 5px;
+}
+
+.dropdown-menu a i {
+    width: 18px;
+    text-align: center;
+}
+
+.dropdown-menu a:hover,
+.dropdown-menu a.active {
+    background: var(--lightblue);
+    text-decoration: none;
+}
+
+.dropdown-menu .mobile-only {
+    display: none;
+}
+
+.menu-divider {
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin: 6px;
 }
 
 /* =========================================
@@ -138,8 +223,8 @@ nav a.active {
     margin: 35px auto;
     padding: 0 30px;
     display: grid;
-    grid-template-columns: 250px minmax(0, 1fr);
-    gap: 35px;
+    grid-template-columns: 245px minmax(0, 1fr);
+    gap: 30px;
     align-items: start;
 }
 
@@ -149,18 +234,21 @@ nav a.active {
 
 .sidebar {
     position: sticky;
-    top: 110px;
-    padding: 25px 20px;
+    top: 100px;
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+    padding: 22px 18px;
     background: white;
     border: 1px solid var(--border);
     border-radius: 10px;
+    scrollbar-width: thin;
 }
 
 .profile-photo {
     width: 175px;
     height: 175px;
     border-radius: 50%;
-    margin: 0 auto 22px;
+    margin: 0 auto 18px;
     background: var(--lightblue);
     border: 4px solid white;
     box-shadow: 0 0 0 2px var(--border);
@@ -182,8 +270,9 @@ nav a.active {
 
 .profile-name {
     color: var(--navy);
-    font-size: 20px;
-    line-height: 1.4;
+    font-size: 19px;
+    font-weight: bold;
+    line-height: 1.45;
     margin: 10px 0;
 }
 
@@ -194,42 +283,41 @@ nav a.active {
 }
 
 .affiliation {
+    color: var(--muted);
     font-size: 13px;
     line-height: 1.6;
-    color: var(--muted);
-    margin-top: 8px;
+    margin: 8px 0 12px;
 }
 
 .social-links {
     border-top: 1px solid var(--border);
-    margin-top: 20px;
-    padding-top: 12px;
+    margin-top: 15px;
+    padding-top: 10px;
 }
 
 .social-links a,
 .social-links .profile-item {
     display: flex;
     align-items: flex-start;
-    justify-content: flex-start;
-    gap: 11px;
-    padding: 8px 5px;
+    gap: 10px;
+    padding: 6px 3px;
     font-size: 13px;
     color: #475569;
     line-height: 1.5;
-    border-radius: 5px;
+    border-radius: 4px;
 }
 
 .social-links i {
-    width: 20px;
+    width: 19px;
     flex-shrink: 0;
-    text-align: center;
     font-size: 16px;
+    text-align: center;
     margin-top: 2px;
 }
 
 .social-links a:hover {
-    background: var(--lightblue);
     color: var(--blue);
+    background: var(--lightblue);
     text-decoration: none;
 }
 
@@ -277,15 +365,15 @@ main {
 }
 
 h1 {
-    font-size: 36px;
-    line-height: 1.3;
     color: var(--navy);
+    font-size: 35px;
+    line-height: 1.3;
     margin: 10px 0 25px;
 }
 
 h2 {
-    font-size: 24px;
     color: var(--navy);
+    font-size: 24px;
     margin-top: 35px;
     padding-bottom: 10px;
     border-bottom: 2px solid var(--border);
@@ -293,12 +381,16 @@ h2 {
 
 h3 {
     color: var(--navy);
-    font-size: 17px;
-    margin-bottom: 5px;
+    font-size: 18px;
+    margin: 20px 0 8px;
 }
 
 p {
     margin: 10px 0 18px;
+}
+
+li {
+    margin-bottom: 8px;
 }
 
 .intro {
@@ -310,28 +402,24 @@ p {
     font-size: 13px;
 }
 
-li {
-    margin-bottom: 8px;
-}
-
 /* =========================================
    BUTTONS
 ========================================= */
 
 .button-row {
     display: flex;
-    gap: 12px;
     flex-wrap: wrap;
+    gap: 12px;
     margin: 25px 0;
 }
 
 .btn {
     display: inline-block;
-    padding: 10px 19px;
     background: white;
     color: var(--blue);
     border: 1px solid var(--blue);
     border-radius: 6px;
+    padding: 10px 19px;
     font-size: 14px;
 }
 
@@ -348,7 +436,7 @@ li {
 }
 
 /* =========================================
-   ACADEMIC STATISTICS
+   STATISTICS
 ========================================= */
 
 .stats {
@@ -360,10 +448,10 @@ li {
 
 .stat {
     background: var(--lightblue);
+    border: 1px solid #dce6f4;
+    border-radius: 8px;
     padding: 20px 10px;
     text-align: center;
-    border-radius: 8px;
-    border: 1px solid #dce6f4;
 }
 
 .stat strong {
@@ -379,7 +467,7 @@ li {
 }
 
 /* =========================================
-   RESEARCH TAGS
+   RESEARCH INTEREST TAGS
 ========================================= */
 
 .tags {
@@ -398,21 +486,45 @@ li {
 }
 
 /* =========================================
+   HOMEPAGE QUICK LINKS
+========================================= */
+
+.quick-links {
+    list-style: none;
+    padding: 0;
+}
+
+.quick-links li {
+    padding: 8px 0;
+    font-size: 15px;
+}
+
+.quick-links i {
+    width: 24px;
+    color: var(--navy);
+    text-align: center;
+}
+
+.quick-links a {
+    font-weight: bold;
+}
+
+/* =========================================
    NEWS TIMELINE
 ========================================= */
 
 .timeline-item {
     display: grid;
-    grid-template-columns: 110px minmax(0, 1fr);
+    grid-template-columns: 105px minmax(0, 1fr);
     gap: 20px;
-    border-bottom: 1px solid var(--border);
     padding: 18px 0;
+    border-bottom: 1px solid var(--border);
 }
 
 .date {
     color: var(--blue);
-    font-size: 13px;
     font-weight: bold;
+    font-size: 13px;
 }
 
 .timeline-item h3 {
@@ -425,36 +537,98 @@ li {
 }
 
 /* =========================================
-   RESEARCH CARDS
+   RESEARCH PAGE
 ========================================= */
 
-.research-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
+.research-contents {
+    background: var(--lightblue);
+    border: 1px solid #dce6f4;
+    border-radius: 8px;
+    padding: 22px 25px;
+    margin: 25px 0 35px;
 }
 
-.research-card {
-    border: 1px solid var(--border);
-    border-left: 4px solid var(--blue);
-    padding: 20px;
-    border-radius: 7px;
-    background: #fafbfd;
-}
-
-.research-card h3 {
+.research-contents h3 {
     margin-top: 0;
 }
 
-.research-card p {
-    font-size: 14px;
+.research-contents ol {
     margin-bottom: 0;
+    padding-left: 22px;
 }
 
-.research-number {
+.research-contents li {
+    padding: 2px 0;
+}
+
+.research-section {
+    margin-bottom: 40px;
+    scroll-margin-top: 100px;
+}
+
+.research-section h2 {
+    margin-top: 35px;
+}
+
+.research-section h3 {
     color: var(--blue);
+    font-size: 18px;
+}
+
+.research-section p {
+    font-size: 15px;
+}
+
+.research-figure {
+    margin: 25px 0;
+    text-align: center;
+}
+
+.research-figure img {
+    max-width: 100%;
+    max-height: 450px;
+    object-fit: contain;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px;
+    background: white;
+}
+
+.research-figure figcaption {
+    color: var(--muted);
     font-size: 13px;
-    font-weight: bold;
+    margin-top: 8px;
+}
+
+.related-papers {
+    background: #f8fafd;
+    border-left: 3px solid var(--blue);
+    border-radius: 5px;
+    padding: 15px 20px;
+    margin: 20px 0;
+    font-size: 13px;
+}
+
+.related-papers strong {
+    color: var(--navy);
+}
+
+.related-papers ul {
+    padding-left: 18px;
+    margin: 10px 0 0;
+}
+
+.related-papers button {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--blue);
+    text-align: left;
+    font-size: 13px;
+}
+
+.related-papers button:hover {
+    text-decoration: underline;
 }
 
 /* =========================================
@@ -471,7 +645,6 @@ li {
     border-radius: 6px;
     padding: 12px 15px;
     font-size: 14px;
-    outline: none;
 }
 
 .search-box:focus {
@@ -489,9 +662,9 @@ li {
     background: var(--lightblue);
     color: var(--navy);
     border: none;
+    border-radius: 5px;
     padding: 8px 14px;
     font-size: 13px;
-    border-radius: 5px;
 }
 
 .filter-btn.active {
@@ -525,13 +698,13 @@ li {
 
 .pub-label {
     display: inline-block;
-    padding: 3px 9px;
-    font-size: 11px;
-    font-weight: bold;
     background: var(--lightblue);
     color: var(--navy);
     border-radius: 4px;
+    padding: 3px 9px;
     margin-right: 6px;
+    font-weight: bold;
+    font-size: 11px;
 }
 
 .pub-label.accepted {
@@ -548,12 +721,12 @@ li {
 
 .pub-links a,
 .pub-links button {
+    background: white;
+    color: var(--blue);
     border: 1px solid #cbd5e1;
     border-radius: 4px;
     padding: 4px 11px;
     font-size: 12px;
-    color: var(--blue);
-    background: white;
 }
 
 .pub-links a:hover,
@@ -563,7 +736,7 @@ li {
 }
 
 /* =========================================
-   EXPERIENCE AND AWARDS
+   EXPERIENCE AND LEADERSHIP
 ========================================= */
 
 .entry {
@@ -573,28 +746,31 @@ li {
 }
 
 .entry h3 {
-    margin-top: 5px;
-    margin-bottom: 4px;
+    margin: 5px 0 4px;
 }
 
 .entry p {
-    margin: 5px 0;
     font-size: 14px;
+    margin: 5px 0;
 }
 
 .entry-date {
     color: var(--blue);
-    font-weight: bold;
     font-size: 13px;
+    font-weight: bold;
 }
 
+/* =========================================
+   AWARDS
+========================================= */
+
 .award {
-    padding: 20px;
-    margin: 15px 0;
     background: #fafbfd;
     border: 1px solid var(--border);
     border-left: 4px solid var(--blue);
     border-radius: 6px;
+    margin: 15px 0;
+    padding: 20px;
 }
 
 .award h3 {
@@ -617,8 +793,8 @@ table {
 }
 
 th, td {
-    border-bottom: 1px solid var(--border);
     padding: 12px;
+    border-bottom: 1px solid var(--border);
     text-align: left;
 }
 
@@ -627,8 +803,8 @@ th {
     color: var(--navy);
 }
 
-td:last-child,
-th:last-child {
+th:last-child,
+td:last-child {
     text-align: center;
 }
 
@@ -640,15 +816,14 @@ th:last-child {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
-    margin-top: 20px;
-    margin-bottom: 35px;
+    margin: 20px 0 35px;
 }
 
 .gallery-item {
-    display: block;
     position: relative;
-    overflow: hidden;
+    display: block;
     padding: 0;
+    overflow: hidden;
     border: 1px solid var(--border);
     border-radius: 8px;
     background: var(--lightblue);
@@ -672,14 +847,14 @@ th:last-child {
     position: absolute;
     bottom: 10px;
     right: 10px;
-    background: rgba(20,45,78,0.8);
     color: white;
-    border-radius: 50%;
+    background: rgba(20,45,78,0.8);
     width: 30px;
     height: 30px;
+    border-radius: 50%;
     display: flex;
-    align-items: center;
     justify-content: center;
+    align-items: center;
     font-size: 12px;
     opacity: 0;
     transition: opacity 0.2s ease;
@@ -692,30 +867,30 @@ th:last-child {
 
 .gallery-empty {
     grid-column: 1 / -1;
-    background: #fafbfd;
     border: 1px dashed #cbd5e1;
+    background: #fafbfd;
     border-radius: 8px;
-    padding: 30px;
     text-align: center;
+    padding: 30px;
     color: var(--muted);
     font-size: 14px;
 }
 
 .gallery-empty i {
     display: block;
-    font-size: 30px;
+    font-size: 28px;
     margin-bottom: 10px;
 }
 
 /* =========================================
-   FULL-SIZE PHOTO VIEWER
+   FULL-SCREEN PHOTOGRAPH VIEWER
 ========================================= */
 
 .lightbox {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.93);
     z-index: 1000;
+    background: rgba(0,0,0,0.94);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -729,20 +904,22 @@ th:last-child {
     border-radius: 5px;
 }
 
-.lightbox-close,
-.lightbox-prev,
-.lightbox-next {
+.lightbox button {
     position: absolute;
     color: white;
-    background: rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.15);
     border: none;
     border-radius: 50%;
     width: 45px;
     height: 45px;
-    font-size: 23px;
     display: flex;
     justify-content: center;
     align-items: center;
+    font-size: 22px;
+}
+
+.lightbox button:hover {
+    background: rgba(255,255,255,0.25);
 }
 
 .lightbox-close {
@@ -762,10 +939,6 @@ th:last-child {
     transform: translateY(-50%);
 }
 
-.lightbox button:hover {
-    background: rgba(255,255,255,0.25);
-}
-
 .lightbox-counter {
     position: absolute;
     bottom: 20px;
@@ -778,12 +951,12 @@ th:last-child {
 ========================================= */
 
 footer {
+    margin-top: 40px;
+    padding: 22px;
+    text-align: center;
     background: var(--navy);
     color: #dce7f5;
-    text-align: center;
-    padding: 25px;
     font-size: 13px;
-    margin-top: 40px;
 }
 
 footer a {
@@ -794,30 +967,70 @@ footer a {
    RESPONSIVE DESIGN
 ========================================= */
 
-@media (max-width: 1150px) {
+@media (max-width: 1100px) {
+
+    .brand {
+        font-size: 17px;
+    }
 
     .nav-container {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 12px;
+        padding: 15px 22px;
     }
 
-    header {
-        position: relative;
+    .primary-nav {
+        gap: 4px;
     }
 
-    .sidebar {
-        position: static;
+    .primary-nav a {
+        font-size: 13px;
+        padding: 7px 8px;
     }
 
     .layout {
-        gap: 20px;
         grid-template-columns: 220px minmax(0, 1fr);
+        gap: 20px;
+        padding: 0 20px;
+    }
+
+    main {
+        padding: 28px;
     }
 
 }
 
-@media (max-width: 760px) {
+@media (max-width: 850px) {
+
+    .primary-nav {
+        display: none;
+    }
+
+    .dropdown-menu .mobile-only {
+        display: flex;
+    }
+
+    .nav-container {
+        flex-wrap: nowrap;
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .nav-container {
+        padding: 13px 15px;
+        gap: 10px;
+    }
+
+    .brand {
+        font-size: 15px;
+        white-space: normal;
+        line-height: 1.4;
+    }
+
+    .menu-toggle {
+        width: 38px;
+        height: 38px;
+    }
 
     .layout {
         display: block;
@@ -826,6 +1039,8 @@ footer a {
     }
 
     .sidebar {
+        position: static;
+        max-height: none;
         margin-bottom: 20px;
         text-align: center;
     }
@@ -838,21 +1053,12 @@ footer a {
         padding: 22px;
     }
 
-    .nav-container {
-        padding: 15px;
-    }
-
-    nav a {
-        font-size: 12px;
-        padding: 7px;
-    }
-
     h1 {
         font-size: 28px;
     }
 
-    .research-grid {
-        grid-template-columns: 1fr;
+    h2 {
+        font-size: 21px;
     }
 
     .gallery-grid {
@@ -865,7 +1071,7 @@ footer a {
     }
 
     .stat strong {
-        font-size: 25px;
+        font-size: 24px;
     }
 
     .stat span {
@@ -873,7 +1079,7 @@ footer a {
     }
 
     .timeline-item {
-        grid-template-columns: 80px minmax(0, 1fr);
+        grid-template-columns: 75px minmax(0, 1fr);
         gap: 10px;
     }
 
@@ -881,8 +1087,7 @@ footer a {
         padding: 35px;
     }
 
-    .lightbox-prev,
-    .lightbox-next {
+    .lightbox button {
         width: 32px;
         height: 32px;
     }
@@ -923,8 +1128,8 @@ footer a {
 
     .layout {
         display: block;
-        margin: 0;
         padding: 0;
+        margin: 0;
     }
 
     main {
@@ -940,7 +1145,7 @@ footer a {
 <body>
 
 <!-- =====================================
-     NAVIGATION
+     WEBSITE HEADER
 ====================================== -->
 
 <header>
@@ -948,23 +1153,108 @@ footer a {
     <div class="nav-container">
 
         <a class="brand" href="#home">
-            Sagnik Bhattacharyya
-            <small>ACADEMIC WEBSITE</small>
+            Sagnik Bhattacharyya | Homepage
         </a>
 
-        <nav aria-label="Main navigation">
+        <div class="navigation">
 
-            <a href="#home" data-page="home">Home</a>
-            <a href="#news" data-page="news">News</a>
-            <a href="#research" data-page="research">Research</a>
-            <a href="#publications" data-page="publications">Publications</a>
-            <a href="#experience" data-page="experience">Experience</a>
-            <a href="#awards" data-page="awards">Awards</a>
-            <a href="#service" data-page="service">Academic Service</a>
-            <a href="#gallery" data-page="gallery">Gallery</a>
-            <a href="#cv" data-page="cv">CV</a>
+            <nav class="primary-nav" aria-label="Main navigation">
 
-        </nav>
+                <a href="#news" data-page="news">News</a>
+
+                <a href="#research" data-page="research">Research</a>
+
+                <a href="#publications" data-page="publications">Publications</a>
+
+                <a href="#experience" data-page="experience">Experience</a>
+
+            </nav>
+
+            <div class="menu-wrapper">
+
+                <button class="menu-toggle"
+                        id="menu-toggle"
+                        aria-label="Open navigation menu"
+                        aria-expanded="false"
+                        aria-controls="dropdown-menu">
+
+                    <i class="fa-solid fa-bars"></i>
+
+                </button>
+
+                <nav class="dropdown-menu"
+                     id="dropdown-menu"
+                     aria-label="Additional navigation"
+                     hidden>
+
+                    <a href="#home" data-page="home">
+                        <i class="fa-solid fa-house"></i>
+                        Home
+                    </a>
+
+                    <a href="#news"
+                       data-page="news"
+                       class="mobile-only">
+
+                        <i class="fa-solid fa-newspaper"></i>
+                        News
+
+                    </a>
+
+                    <a href="#research"
+                       data-page="research"
+                       class="mobile-only">
+
+                        <i class="fa-solid fa-microscope"></i>
+                        Research
+
+                    </a>
+
+                    <a href="#publications"
+                       data-page="publications"
+                       class="mobile-only">
+
+                        <i class="fa-solid fa-book-open"></i>
+                        Publications
+
+                    </a>
+
+                    <a href="#experience"
+                       data-page="experience"
+                       class="mobile-only">
+
+                        <i class="fa-solid fa-briefcase"></i>
+                        Experience
+
+                    </a>
+
+                    <hr class="menu-divider">
+
+                    <a href="#awards" data-page="awards">
+                        <i class="fa-solid fa-award"></i>
+                        Awards
+                    </a>
+
+                    <a href="#service" data-page="service">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                        Academic Service
+                    </a>
+
+                    <a href="#gallery" data-page="gallery">
+                        <i class="fa-solid fa-images"></i>
+                        Gallery
+                    </a>
+
+                    <a href="#cv" data-page="cv">
+                        <i class="fa-solid fa-file-pdf"></i>
+                        Curriculum Vitae
+                    </a>
+
+                </nav>
+
+            </div>
+
+        </div>
 
     </div>
 
@@ -999,7 +1289,7 @@ footer a {
     </div>
 
     <p class="affiliation">
-        Institute of Communications Engineering
+        Wireless Communications and Signal Processing
     </p>
 
     <div class="social-links">
@@ -1009,24 +1299,35 @@ footer a {
             <span>Kaohsiung, Taiwan</span>
         </div>
 
-        <div class="profile-item">
+        <a href="https://www.nsysu.edu.tw/"
+           target="_blank" rel="noopener">
+
             <i class="fa-solid fa-building-columns" aria-hidden="true"></i>
             <span>National Sun Yat-sen University</span>
-        </div>
 
-        <div class="profile-item">
+        </a>
+
+        <a href="https://iwic.tw/"
+           target="_blank" rel="noopener">
+
             <i class="fa-solid fa-flask" aria-hidden="true"></i>
-            <span>Intelligent Wireless Communication Lab (i-Wic Lab)</span>
-        </div>
+            <span>i-WiC Lab</span>
 
-        <div class="profile-item">
+        </a>
+
+        <a href="https://www.iitrpr.ac.in/"
+           target="_blank" rel="noopener">
+
             <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
             <span>IIT Ropar (Ph.D.)</span>
-        </div>
+
+        </a>
 
         <a href="mailto:sagnikbhattacharyya95@gmail.com">
+
             <i class="fa-solid fa-envelope" aria-hidden="true"></i>
             <span>Email</span>
+
         </a>
 
         <a href="https://scholar.google.com/citations?user=uNsHncYAAAAJ&hl=en"
@@ -1037,23 +1338,15 @@ footer a {
 
         </a>
 
-        <!--
-        Add your arXiv profile URL here later.
+        <a href="https://orcid.org/0000-0003-4315-8281"
+           target="_blank" rel="noopener">
 
-        <a href="YOUR_ARXIV_URL" target="_blank" rel="noopener">
-            <i class="ai ai-arxiv" aria-hidden="true"></i>
-            <span>arXiv</span>
-        </a>
-        -->
-
-        <!--
-        Add your ORCID profile URL here later.
-
-        <a href="YOUR_ORCID_URL" target="_blank" rel="noopener">
             <i class="ai ai-orcid" aria-hidden="true"></i>
             <span>ORCID</span>
+
         </a>
-        -->
+
+        <!-- Add your verified arXiv author link here later. -->
 
         <a href="https://www.linkedin.com/in/sagnik-bhattacharyya-70614811b/"
            target="_blank" rel="noopener">
@@ -1072,8 +1365,10 @@ footer a {
         </a>
 
         <a href="#cv">
+
             <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
             <span>Curriculum Vitae</span>
+
         </a>
 
     </div>
@@ -1083,32 +1378,40 @@ footer a {
 <main>
 
 <!-- =====================================
-     HOME PAGE
+     HOMEPAGE
 ====================================== -->
 
 <section class="page active" id="home">
 
-    <div class="eyebrow">
-        Welcome to my academic website
-    </div>
-
-    <h1>About Me</h1>
+    <h1>Welcome to my Homepage!</h1>
 
     <p class="intro">
-        I am a postdoctoral research scholar at the Intelligent
-        Wireless Communication Lab (i-Wic Lab), Institute of
-        Communications Engineering, National Sun Yat-sen
-        University (NSYSU), Taiwan, working with Prof. Keshav Singh.
+
+        I am a postdoctoral research scholar at the
+        <a href="https://iwic.tw/" target="_blank" rel="noopener">
+            Intelligent Wireless Communication Lab (i-WiC Lab)
+        </a>,
+        Institute of Communications Engineering,
+        <a href="https://www.nsysu.edu.tw/" target="_blank" rel="noopener">
+            National Sun Yat-sen University (NSYSU)
+        </a>,
+        Taiwan, working with Prof. Keshav Singh.
+
     </p>
 
     <p>
-        I received my Ph.D. and M.S. (Research) degrees in Wireless
-        Communications from the Indian Institute of Technology
-        Ropar (IIT Ropar), India, under the supervision of
-        Dr. Sam Darshi.
+
+        I received my Ph.D. and M.S. (Research) degrees in
+        Wireless Communications from the
+        <a href="https://www.iitrpr.ac.in/" target="_blank" rel="noopener">
+            Indian Institute of Technology Ropar (IIT Ropar)
+        </a>,
+        India, under the supervision of Dr. Sam Darshi.
+
     </p>
 
     <p>
+
         The goal of my research is to develop practical and
         resource-efficient communication techniques for
         next-generation wireless networks. I investigate advanced
@@ -1116,26 +1419,33 @@ footer a {
         and cooperative-communication frameworks through analytical
         modelling, performance evaluation, and experimental validation
         using software-defined radio platforms and USRP testbeds.
+
     </p>
 
     <p>
+
         By connecting theoretical developments with hardware
         implementation, I aim to design reliable and practical
         wireless solutions for applications including vehicular
         networks, UAV-assisted communications, SWIPT, and
         pinching antenna systems.
+
     </p>
 
     <div class="button-row">
 
         <a href="#publications" class="btn primary">
+
             Explore Publications
             <i class="fa-solid fa-arrow-right"></i>
+
         </a>
 
         <a href="#cv" class="btn">
+
             <i class="fa-solid fa-file-pdf"></i>
             View CV
+
         </a>
 
     </div>
@@ -1143,25 +1453,33 @@ footer a {
     <div class="stats">
 
         <div class="stat">
+
             <strong id="journal-count">13</strong>
             <span>Journal Papers</span>
+
         </div>
 
         <div class="stat">
+
             <strong id="conference-count">9</strong>
             <span>Conference Papers*</span>
+
         </div>
 
         <div class="stat">
+
             <strong>PMRF</strong>
             <span>Doctoral Fellowship</span>
+
         </div>
 
     </div>
 
     <p class="muted">
-        *Published or accepted conference papers currently listed
-        on this website.
+
+        *Published or accepted conference papers currently
+        listed on this website.
+
     </p>
 
     <h2>Research Interests</h2>
@@ -1169,6 +1487,7 @@ footer a {
     <div class="tags">
 
         <span>Next-Generation Wireless Networks</span>
+        <span>Advanced Multiple Access Techniques</span>
         <span>Pinching Antenna Systems</span>
         <span>Environment Division Multiple Access</span>
         <span>Rate-Splitting Multiple Access</span>
@@ -1177,10 +1496,79 @@ footer a {
         <span>Covert Communications</span>
         <span>Integrated Sensing and Communication</span>
         <span>Cooperative Communications</span>
-        <span>SWIPT and Energy Harvesting</span>
+        <span>Energy-Efficient Communications</span>
         <span>SDR and USRP Testbeds</span>
 
     </div>
+
+    <h2>Explore My Academic Profile</h2>
+
+    <ul class="quick-links">
+
+        <li>
+
+            <i class="fa-solid fa-newspaper"></i>
+
+            <a href="#news">News</a>
+            — Recent publications, announcements and academic milestones.
+
+        </li>
+
+        <li>
+
+            <i class="fa-solid fa-microscope"></i>
+
+            <a href="#research">Research</a>
+            — Research areas, technical contributions and ongoing research directions.
+
+        </li>
+
+        <li>
+
+            <i class="fa-solid fa-book-open"></i>
+
+            <a href="#publications">Publications</a>
+            — Journal articles, conference papers, preprints and other research outputs.
+
+        </li>
+
+        <li>
+
+            <i class="fa-solid fa-briefcase"></i>
+
+            <a href="#experience">Experience</a>
+            — Professional experience, education and leadership roles.
+
+        </li>
+
+        <li>
+
+            <i class="fa-solid fa-award"></i>
+
+            <a href="#awards">Awards</a>
+            — Fellowships, honours and academic recognition.
+
+        </li>
+
+        <li>
+
+            <i class="fa-solid fa-clipboard-check"></i>
+
+            <a href="#service">Academic Service</a>
+            — Peer reviewing and professional contributions.
+
+        </li>
+
+        <li>
+
+            <i class="fa-solid fa-images"></i>
+
+            <a href="#gallery">Gallery</a>
+            — Conferences, workshops and other activities.
+
+        </li>
+
+    </ul>
 
     <h2>Recent News</h2>
 
@@ -1198,13 +1586,13 @@ footer a {
 
 <section class="page" id="news">
 
-    <div class="eyebrow">Academic updates</div>
-
     <h1>News</h1>
 
     <p>
-        Recent research developments, publications, conference
-        acceptances, and academic milestones.
+
+        Recent research developments, publications,
+        conference acceptances and academic milestones.
+
     </p>
 
     <div id="all-news"></div>
@@ -1212,127 +1600,567 @@ footer a {
 </section>
 
 <!-- =====================================
-     RESEARCH PAGE
+     DETAILED RESEARCH PAGE
 ====================================== -->
 
 <section class="page" id="research">
 
-    <div class="eyebrow">Research overview</div>
-
     <h1>Research</h1>
 
     <p class="intro">
-        My research focuses on the theoretical development,
-        performance analysis, optimization, and experimental
-        validation of next-generation wireless communication systems.
+
+        My research focuses on developing reliable,
+        resource-efficient and practical communication
+        techniques for next-generation wireless networks
+        through theoretical analysis, optimization,
+        prototyping and experimental validation.
+
     </p>
 
-    <div class="research-grid">
+    <div class="research-contents">
 
-        <article class="research-card">
+        <h3>On this page</h3>
 
-            <span class="research-number">01</span>
+        <ol>
 
-            <h3>Emerging Antenna Architectures</h3>
+            <li>
+                <a href="#research-multiple-access">
+                    Advanced Multiple Access Techniques
+                </a>
+            </li>
 
-            <p>
-                Pinching antenna systems (PASS), segmented
-                waveguide antenna architectures (SWAN), and
-                environment division multiple access (EDMA)
-                for flexible wireless connectivity and
-                interference management.
-            </p>
+            <li>
+                <a href="#research-antennas">
+                    Emerging Antenna Architectures
+                </a>
+            </li>
 
-        </article>
+            <li>
+                <a href="#research-cooperation">
+                    Cooperative Wireless Communications
+                </a>
+            </li>
 
-        <article class="research-card">
+            <li>
+                <a href="#research-security">
+                    Physical Layer Security and Covert Communications
+                </a>
+            </li>
 
-            <span class="research-number">02</span>
+            <li>
+                <a href="#research-isac">
+                    Integrated Sensing and Communication
+                </a>
+            </li>
 
-            <h3>Advanced Multiple Access</h3>
+            <li>
+                <a href="#research-energy">
+                    Energy-Efficient Wireless Communications
+                </a>
+            </li>
 
-            <p>
-                Rate-splitting multiple access (RSMA),
-                non-orthogonal multiple access (NOMA),
-                quadrature-domain multiple access, and
-                split-packet interference management.
-            </p>
+            <li>
+                <a href="#research-experimental">
+                    Prototyping and Experimental Validation
+                </a>
+            </li>
 
-        </article>
-
-        <article class="research-card">
-
-            <span class="research-number">03</span>
-
-            <h3>Physical Layer Security</h3>
-
-            <p>
-                Secrecy performance, covert communications,
-                and interference-aware secure transmission
-                strategies for next-generation wireless networks.
-            </p>
-
-        </article>
-
-        <article class="research-card">
-
-            <span class="research-number">04</span>
-
-            <h3>Integrated Sensing and Communication</h3>
-
-            <p>
-                Joint sensing and communication using
-                advanced multiple-access techniques and
-                reconfigurable antenna architectures.
-            </p>
-
-        </article>
-
-        <article class="research-card">
-
-            <span class="research-number">05</span>
-
-            <h3>Cooperative Communications</h3>
-
-            <p>
-                Multi-user cooperation, network-coded
-                cooperation, UAV-assisted communications,
-                vehicular networks, and finite blocklength
-                communication systems.
-            </p>
-
-        </article>
-
-        <article class="research-card">
-
-            <span class="research-number">06</span>
-
-            <h3>Experimental Wireless Communications</h3>
-
-            <p>
-                Hardware prototyping and experimental
-                validation using software-defined radios,
-                USRP testbeds, and practical signal
-                processing frameworks.
-            </p>
-
-        </article>
+        </ol>
 
     </div>
 
-    <h2>Energy-Efficient Communications</h2>
+    <!-- RESEARCH AREA 1 -->
 
-    <p>
-        My research also explores simultaneous wireless
-        information and power transfer (SWIPT), energy
-        harvesting, and resource-efficient transmission
-        strategies.
-    </p>
+    <article class="research-section"
+             id="research-multiple-access">
+
+        <h2>1. Advanced Multiple Access Techniques</h2>
+
+        <p>
+
+            The increasing demand for wireless connectivity
+            necessitates multiple access techniques capable of
+            supporting simultaneous transmissions while efficiently
+            managing interference. My research investigates novel
+            multiple access frameworks for improving spectral
+            efficiency, reliability and quality of service.
+
+        </p>
+
+        <h3>Rate-Splitting Multiple Access (RSMA)</h3>
+
+        <p>
+
+            My research investigates uplink and downlink RSMA
+            frameworks for interference management, multi-user
+            cooperation and performance enhancement in
+            next-generation wireless networks.
+
+        </p>
+
+        <h3>Non-Orthogonal Multiple Access (NOMA)</h3>
+
+        <p>
+
+            I investigate NOMA-based communication frameworks,
+            focusing on interference management, receiver design,
+            reliability and efficient utilization of shared
+            communication resources.
+
+        </p>
+
+        <h3>Quadrature-Domain Multiple Access</h3>
+
+        <p>
+
+            This research explores the in-phase and quadrature
+            dimensions of complex-valued signals to facilitate
+            interference management and enhance multi-user
+            communication performance.
+
+            My work includes Quadrature NOMA (Q-NOMA) and
+            Quadrature RSMA (Q-RSMA).
+
+        </p>
+
+        <h3>Split-Packet Interference Management (SPIM)</h3>
+
+        <p>
+
+            This research investigates split-packet interference
+            management for uplink RSMA systems, including
+            analytical performance evaluation and experimental
+            validation using software-defined radios.
+
+        </p>
+
+        <figure class="research-figure" hidden>
+
+            <img src="research/multiple-access.jpg"
+                 alt="Advanced multiple access system model"
+                 loading="lazy"
+                 onload="this.parentElement.hidden=false;"
+                 onerror="this.parentElement.hidden=true;">
+
+            <figcaption>
+                Advanced multiple access and interference management.
+            </figcaption>
+
+        </figure>
+
+        <div class="related-papers"
+             data-papers="J12,J9,J8,J5">
+
+        </div>
+
+    </article>
+
+    <!-- RESEARCH AREA 2 -->
+
+    <article class="research-section"
+             id="research-antennas">
+
+        <h2>2. Emerging Antenna Architectures</h2>
+
+        <p>
+
+            Emerging antenna technologies offer new opportunities
+            for flexible wireless connectivity and interference
+            management. My research investigates waveguide-enabled
+            antenna architectures and their integration with
+            advanced multiple access techniques.
+
+        </p>
+
+        <h3>Pinching Antenna Systems (PASS)</h3>
+
+        <p>
+
+            Pinching antenna systems facilitate flexible antenna
+            deployment along dielectric waveguides. My research
+            investigates their integration with multiple access,
+            energy harvesting, secure communications and integrated
+            sensing and communication systems.
+
+        </p>
+
+        <h3>Segmented Waveguide-Enabled Pinching Antenna Systems (SWAN)</h3>
+
+        <p>
+
+            SWAN architectures utilize segmented waveguides to
+            support localized transmission and reception.
+
+            My research explores the integration of SWAN with
+            advanced multiple access techniques for efficient
+            multi-user connectivity and interference management.
+
+        </p>
+
+        <h3>Environment Division Multiple Access (EDMA)</h3>
+
+        <p>
+
+            EDMA exploits the characteristics of the wireless
+            propagation environment to facilitate multi-user
+            connectivity, allowing interference to be treated as
+            a local rather than a global phenomenon.
+
+            My research investigates EDMA in conjunction with
+            NOMA and RSMA for next-generation wireless systems.
+
+        </p>
+
+        <figure class="research-figure" hidden>
+
+            <img src="research/antenna-systems.jpg"
+                 alt="Pinching antenna and segmented waveguide system model"
+                 loading="lazy"
+                 onload="this.parentElement.hidden=false;"
+                 onerror="this.parentElement.hidden=true;">
+
+            <figcaption>
+                Waveguide-enabled antenna architectures.
+            </figcaption>
+
+        </figure>
+
+        <div class="related-papers"
+             data-papers="J13,J11,C10,C9">
+
+        </div>
+
+    </article>
+
+    <!-- RESEARCH AREA 3 -->
+
+    <article class="research-section"
+             id="research-cooperation">
+
+        <h2>3. Cooperative Wireless Communications</h2>
+
+        <p>
+
+            Cooperative communication enables wireless nodes
+            to assist one another in improving communication
+            reliability, coverage and resource utilization.
+
+            My research investigates cooperative communication
+            frameworks across several wireless applications.
+
+        </p>
+
+        <h3>Network-Coded Cooperative Communications</h3>
+
+        <p>
+
+            This research focuses on network coding, cooperative
+            relaying and cross-layer protocol design for enhancing
+            the reliability and efficiency of multi-user
+            wireless networks.
+
+        </p>
+
+        <h3>Vehicular Communications</h3>
+
+        <p>
+
+            My research investigates cooperative communication
+            strategies and advanced multiple access techniques
+            for next-generation vehicular networks.
+
+        </p>
+
+        <h3>UAV-Assisted Wireless Communications</h3>
+
+        <p>
+
+            This research explores UAV-assisted relaying,
+            multi-user cooperation, energy harvesting and
+            reliable data transmission in aerial-assisted
+            wireless networks.
+
+        </p>
+
+        <h3>Finite Blocklength Communications</h3>
+
+        <p>
+
+            I also investigate cooperative and multiple access
+            frameworks under finite blocklength constraints,
+            with an emphasis on communication reliability
+            and latency-sensitive wireless applications.
+
+        </p>
+
+        <figure class="research-figure" hidden>
+
+            <img src="research/cooperative-communications.jpg"
+                 alt="Cooperative communication system model"
+                 loading="lazy"
+                 onload="this.parentElement.hidden=false;"
+                 onerror="this.parentElement.hidden=true;">
+
+            <figcaption>
+                Cooperative and UAV-assisted wireless communications.
+            </figcaption>
+
+        </figure>
+
+        <div class="related-papers"
+             data-papers="J10,J7,J4,J3,J2,J1,C5">
+
+        </div>
+
+    </article>
+
+    <!-- RESEARCH AREA 4 -->
+
+    <article class="research-section"
+             id="research-security">
+
+        <h2>4. Physical Layer Security and Covert Communications</h2>
+
+        <p>
+
+            Security and privacy are important design requirements
+            for next-generation wireless networks.
+
+            My ongoing research investigates physical layer
+            security and covert communication frameworks
+            for advanced multiple access and emerging
+            antenna systems.
+
+        </p>
+
+        <h3>Secrecy Communications</h3>
+
+        <p>
+
+            This research explores secure transmission strategies
+            that exploit wireless channel characteristics and
+            interference management to limit information leakage
+            to unauthorized receivers.
+
+        </p>
+
+        <h3>Covert Communications</h3>
+
+        <p>
+
+            My research investigates transmission strategies
+            that aim to conceal the existence of wireless
+            communications from an observing warden.
+
+            Particular emphasis is placed on performance analysis,
+            interference characteristics and the impact of
+            practical channel estimation conditions.
+
+        </p>
+
+        <figure class="research-figure" hidden>
+
+            <img src="research/security.jpg"
+                 alt="Physical layer security and covert communication system model"
+                 loading="lazy"
+                 onload="this.parentElement.hidden=false;"
+                 onerror="this.parentElement.hidden=true;">
+
+            <figcaption>
+                Physical layer security and covert communications.
+            </figcaption>
+
+        </figure>
+
+    </article>
+
+    <!-- RESEARCH AREA 5 -->
+
+    <article class="research-section"
+             id="research-isac">
+
+        <h2>5. Integrated Sensing and Communication</h2>
+
+        <p>
+
+            Integrated sensing and communication (ISAC)
+            aims to jointly support sensing and wireless
+            communication functionalities using shared
+            spectrum and hardware resources.
+
+            My research investigates the integration of
+            advanced multiple access techniques and emerging
+            antenna architectures for ISAC systems.
+
+        </p>
+
+        <h3>Pinching Antenna-Assisted ISAC</h3>
+
+        <p>
+
+            This research investigates the use of flexible
+            pinching antenna deployments to support
+            communication and sensing requirements.
+
+        </p>
+
+        <h3>Multiple Access-Enabled ISAC</h3>
+
+        <p>
+
+            I explore the integration of RSMA, NOMA and
+            EDMA with ISAC frameworks for efficient resource
+            utilization and multi-user connectivity.
+
+        </p>
+
+        <figure class="research-figure" hidden>
+
+            <img src="research/isac.jpg"
+                 alt="Integrated sensing and communication system model"
+                 loading="lazy"
+                 onload="this.parentElement.hidden=false;"
+                 onerror="this.parentElement.hidden=true;">
+
+            <figcaption>
+                Pinching antenna-assisted integrated sensing and communication.
+            </figcaption>
+
+        </figure>
+
+        <div class="related-papers"
+             data-papers="J13">
+
+        </div>
+
+    </article>
+
+    <!-- RESEARCH AREA 6 -->
+
+    <article class="research-section"
+             id="research-energy">
+
+        <h2>6. Energy-Efficient Wireless Communications</h2>
+
+        <p>
+
+            My research investigates resource-efficient wireless
+            transmission frameworks that address energy
+            consumption and energy availability in
+            next-generation wireless networks.
+
+        </p>
+
+        <h3>Simultaneous Wireless Information and Power Transfer (SWIPT)</h3>
+
+        <p>
+
+            This research explores the simultaneous delivery
+            of information and energy, particularly in
+            conjunction with advanced multiple access
+            techniques and emerging antenna systems.
+
+        </p>
+
+        <h3>Wireless Energy Harvesting</h3>
+
+        <p>
+
+            My research investigates energy harvesting in
+            cooperative and UAV-assisted communication
+            networks to improve their operational sustainability.
+
+        </p>
+
+        <figure class="research-figure" hidden>
+
+            <img src="research/energy-efficiency.jpg"
+                 alt="Energy-efficient wireless communication system model"
+                 loading="lazy"
+                 onload="this.parentElement.hidden=false;"
+                 onerror="this.parentElement.hidden=true;">
+
+            <figcaption>
+                Energy harvesting and resource-efficient wireless communications.
+            </figcaption>
+
+        </figure>
+
+        <div class="related-papers"
+             data-papers="J11,J1">
+
+        </div>
+
+    </article>
+
+    <!-- RESEARCH AREA 7 -->
+
+    <article class="research-section"
+             id="research-experimental">
+
+        <h2>7. Prototyping and Experimental Validation</h2>
+
+        <p>
+
+            An important aspect of my research is bridging the
+            gap between theoretical wireless communication
+            frameworks and practical hardware implementation.
+
+            I investigate experimental validation using
+            software-defined radio platforms and USRP testbeds.
+
+        </p>
+
+        <h3>Software-Defined Radio (SDR) and USRP Testbeds</h3>
+
+        <p>
+
+            My work involves the design, implementation and
+            performance evaluation of wireless communication
+            techniques through practical signal transmission
+            and reception experiments.
+
+        </p>
+
+        <h3>Experimental Multiple Access Systems</h3>
+
+        <p>
+
+            My experimental research includes the prototyping
+            and validation of Quadrature NOMA, SPIM-RSMA
+            and network-coded cooperative communication systems.
+
+        </p>
+
+        <figure class="research-figure" hidden>
+
+            <img src="research/experimental-testbed.jpg"
+                 alt="Software-defined radio and USRP experimental testbed"
+                 loading="lazy"
+                 onload="this.parentElement.hidden=false;"
+                 onerror="this.parentElement.hidden=true;">
+
+            <figcaption>
+                SDR-based prototyping and experimental validation.
+            </figcaption>
+
+        </figure>
+
+        <div class="related-papers"
+             data-papers="J12,J9,J6">
+
+        </div>
+
+    </article>
 
     <div class="button-row">
 
         <a href="#publications" class="btn primary">
-            Related Publications →
+            View All Publications →
+        </a>
+
+        <a href="#research" class="btn">
+            Back to Top ↑
         </a>
 
     </div>
@@ -1345,13 +2173,13 @@ footer a {
 
 <section class="page" id="publications">
 
-    <div class="eyebrow">Research output</div>
-
     <h1>Publications</h1>
 
     <p>
+
         Journal articles, conference papers, preprints,
-        book chapters, and patent applications.
+        book chapters and patent applications.
+
     </p>
 
     <a href="https://scholar.google.com/citations?user=uNsHncYAAAAJ&hl=en"
@@ -1360,7 +2188,7 @@ footer a {
        rel="noopener">
 
         <i class="ai ai-google-scholar"></i>
-        View Google Scholar Profile ↗
+        Google Scholar Profile ↗
 
     </a>
 
@@ -1374,29 +2202,23 @@ footer a {
 
         <div class="filters">
 
-            <button class="filter-btn active" data-filter="all">
-                All
-            </button>
+            <button class="filter-btn active"
+                    data-filter="all">All</button>
 
-            <button class="filter-btn" data-filter="journal">
-                Journals
-            </button>
+            <button class="filter-btn"
+                    data-filter="journal">Journals</button>
 
-            <button class="filter-btn" data-filter="conference">
-                Conferences
-            </button>
+            <button class="filter-btn"
+                    data-filter="conference">Conferences</button>
 
-            <button class="filter-btn" data-filter="preprint">
-                Preprints
-            </button>
+            <button class="filter-btn"
+                    data-filter="preprint">Preprints</button>
 
-            <button class="filter-btn" data-filter="chapter">
-                Book Chapters
-            </button>
+            <button class="filter-btn"
+                    data-filter="chapter">Book Chapters</button>
 
-            <button class="filter-btn" data-filter="patent">
-                Patents
-            </button>
+            <button class="filter-btn"
+                    data-filter="patent">Patents</button>
 
         </div>
 
@@ -1414,11 +2236,12 @@ footer a {
 
 <section class="page" id="experience">
 
-    <div class="eyebrow">Academic journey</div>
-
     <h1>Experience & Education</h1>
 
-    <h2>Professional Experience</h2>
+    <h2>
+        <i class="fa-solid fa-briefcase"></i>
+        Professional Experience
+    </h2>
 
     <div class="entry">
 
@@ -1429,12 +2252,14 @@ footer a {
         <h3>Postdoctoral Scholar</h3>
 
         <p>
+
             <strong>National Sun Yat-sen University (NSYSU)</strong>,
             Kaohsiung, Taiwan
+
         </p>
 
         <p>Institute of Communications Engineering</p>
-        <p>Intelligent Wireless Communication Lab (i-Wic Lab)</p>
+        <p>Intelligent Wireless Communication Lab (i-WiC Lab)</p>
         <p>Lab Director: Prof. Keshav Singh</p>
 
     </div>
@@ -1448,17 +2273,22 @@ footer a {
         <h3>Research Assistant</h3>
 
         <p>
+
             <strong>National Sun Yat-sen University (NSYSU)</strong>,
             Kaohsiung, Taiwan
+
         </p>
 
         <p>Institute of Communications Engineering</p>
-        <p>Intelligent Wireless Communication Lab (i-Wic Lab)</p>
+        <p>Intelligent Wireless Communication Lab (i-WiC Lab)</p>
         <p>Lab Director: Prof. Keshav Singh</p>
 
     </div>
 
-    <h2>Education</h2>
+    <h2>
+        <i class="fa-solid fa-graduation-cap"></i>
+        Education
+    </h2>
 
     <div class="entry">
 
@@ -1473,10 +2303,12 @@ footer a {
         <p>Advisor: Dr. Sam Darshi</p>
 
         <p>
+
             <strong>Thesis:</strong>
             Performance Enhancement Strategies Based on
             Rate-Splitting Multiple Access for Next-Generation
             Wireless Systems.
+
         </p>
 
         <p>GPA: 9.00/10</p>
@@ -1496,10 +2328,12 @@ footer a {
         <p>Advisor: Dr. Sam Darshi</p>
 
         <p>
+
             <strong>Thesis:</strong>
             Peer conscious opportunistic network-coded
             cooperative systems for next-generation
             wireless networks.
+
         </p>
 
         <p>GPA: 8.29/10</p>
@@ -1515,149 +2349,20 @@ footer a {
         <p><strong>Techno Main Salt Lake</strong></p>
 
         <p>
+
             Affiliated with Maulana Abul Kalam Azad
             University of Technology.
+
         </p>
 
         <p>GPA: 8.44/10</p>
 
     </div>
 
-</section>
-
-<!-- =====================================
-     AWARDS PAGE
-====================================== -->
-
-<section class="page" id="awards">
-
-    <div class="eyebrow">Honours and recognition</div>
-
-    <h1>Awards & Achievements</h1>
-
-    <div class="award">
-
-        <div class="entry-date">2022 – 2025</div>
-
-        <h3>
-            <i class="fa-solid fa-award"></i>
-            Prime Minister's Research Fellowship (PMRF)
-        </h3>
-
-        <p>
-            Prestigious doctoral research fellowship awarded
-            in India.
-        </p>
-
-    </div>
-
-    <div class="award">
-
-        <div class="entry-date">2018 – 2021</div>
-
-        <h3>
-            <i class="fa-solid fa-award"></i>
-            MHRD Fellowship
-        </h3>
-
-        <p>
-            Ministry of Human Resource Development Fellowship
-            during M.S. (Research) at IIT Ropar.
-        </p>
-
-    </div>
-
-    <div class="award">
-
-        <div class="entry-date">2018</div>
-
-        <h3>Graduate Aptitude Test in Engineering (GATE)</h3>
-
-        <p>Qualified with 94.7 percentile.</p>
-
-    </div>
-
-    <div class="award">
-
-        <div class="entry-date">2017</div>
-
-        <h3>Engineering Olympiad</h3>
-
-        <p>Certificate of Merit.</p>
-
-    </div>
-
-</section>
-
-<!-- =====================================
-     ACADEMIC SERVICE PAGE
-====================================== -->
-
-<section class="page" id="service">
-
-    <div class="eyebrow">Professional contributions</div>
-
-    <h1>Academic Service</h1>
-
-    <div class="stats">
-
-        <div class="stat">
-            <strong id="review-count">37</strong>
-            <span>Journal Reviews</span>
-        </div>
-
-        <div class="stat">
-            <strong id="review-journals">12</strong>
-            <span>Journals Reviewed</span>
-        </div>
-
-        <div class="stat">
-            <strong>8</strong>
-            <span>Conference Series</span>
-        </div>
-
-    </div>
-
-    <h2>Journal Reviewing</h2>
-
-    <table>
-
-        <thead>
-
-            <tr>
-                <th>Journal</th>
-                <th>Reviews</th>
-            </tr>
-
-        </thead>
-
-        <tbody id="review-table"></tbody>
-
-    </table>
-
-    <h2>Conference Reviewing</h2>
-
-    <ul>
-
-        <li>IEEE International Conference on Communications (ICC), 2022</li>
-
-        <li>IEEE Global Communications Conference (GLOBECOM), 2026</li>
-
-        <li>IEEE Wireless Communications and Networking Conference (WCNC), 2025</li>
-
-        <li>IEEE Military Communications Conference (MILCOM), 2026</li>
-
-        <li>IEEE Vehicular Technology Conference (VTC), 2023</li>
-
-        <li>National Conference on Communications (NCC), 2022 and 2023</li>
-
-        <li>IEEE Consumer Communications and Networking Conference (CCNC), 2022</li>
-
-        <li>IEEE Delhi Section Conference (DELCON), 2026</li>
-
-    </ul>
-
-    <h2>Leadership Roles</h2>
+    <h2>
+        <i class="fa-solid fa-users"></i>
+        Leadership & Professional Activities
+    </h2>
 
     <div class="entry">
 
@@ -1692,28 +2397,212 @@ footer a {
 </section>
 
 <!-- =====================================
-     PHOTO GALLERY PAGE
+     AWARDS PAGE
+====================================== -->
+
+<section class="page" id="awards">
+
+    <h1>Awards & Achievements</h1>
+
+    <div class="award">
+
+        <div class="entry-date">2022 – 2025</div>
+
+        <h3>
+
+            <i class="fa-solid fa-award"></i>
+            Prime Minister's Research Fellowship (PMRF)
+
+        </h3>
+
+        <p>
+
+            Prestigious doctoral research fellowship
+            awarded in India.
+
+        </p>
+
+    </div>
+
+    <div class="award">
+
+        <div class="entry-date">2018 – 2021</div>
+
+        <h3>
+
+            <i class="fa-solid fa-award"></i>
+            MHRD Fellowship
+
+        </h3>
+
+        <p>
+
+            Ministry of Human Resource Development Fellowship
+            during M.S. (Research) at IIT Ropar.
+
+        </p>
+
+    </div>
+
+    <div class="award">
+
+        <div class="entry-date">2018</div>
+
+        <h3>Graduate Aptitude Test in Engineering (GATE)</h3>
+
+        <p>Qualified with 94.7 percentile.</p>
+
+    </div>
+
+    <div class="award">
+
+        <div class="entry-date">2017</div>
+
+        <h3>Engineering Olympiad</h3>
+
+        <p>Certificate of Merit.</p>
+
+    </div>
+
+</section>
+
+<!-- =====================================
+     ACADEMIC SERVICE PAGE
+====================================== -->
+
+<section class="page" id="service">
+
+    <h1>Academic Service</h1>
+
+    <p>
+
+        Peer reviewing contributions to international
+        journals and conferences in wireless communications
+        and related research areas.
+
+    </p>
+
+    <div class="stats">
+
+        <div class="stat">
+
+            <strong id="review-count">37</strong>
+            <span>Journal Reviews</span>
+
+        </div>
+
+        <div class="stat">
+
+            <strong id="review-journals">12</strong>
+            <span>Journals Reviewed</span>
+
+        </div>
+
+        <div class="stat">
+
+            <strong>8</strong>
+            <span>Conference Series</span>
+
+        </div>
+
+    </div>
+
+    <h2>Journal Reviewing</h2>
+
+    <table>
+
+        <thead>
+
+            <tr>
+
+                <th>Journal</th>
+                <th>Reviews</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody id="review-table"></tbody>
+
+    </table>
+
+    <h2>Conference Reviewing</h2>
+
+    <ul>
+
+        <li>
+            IEEE International Conference on Communications (ICC), 2022
+        </li>
+
+        <li>
+            IEEE Global Communications Conference (GLOBECOM), 2026
+        </li>
+
+        <li>
+            IEEE Wireless Communications and Networking Conference (WCNC), 2025
+        </li>
+
+        <li>
+            IEEE Military Communications Conference (MILCOM), 2026
+        </li>
+
+        <li>
+            IEEE Vehicular Technology Conference (VTC), 2023
+        </li>
+
+        <li>
+            National Conference on Communications (NCC), 2022 and 2023
+        </li>
+
+        <li>
+            IEEE Consumer Communications and Networking Conference (CCNC), 2022
+        </li>
+
+        <li>
+            IEEE Delhi Section Conference (DELCON), 2026
+        </li>
+
+    </ul>
+
+</section>
+
+<!-- =====================================
+     GALLERY PAGE
 ====================================== -->
 
 <section class="page" id="gallery">
 
-    <div class="eyebrow">Academic journey and beyond</div>
-
     <h1>Photo Gallery</h1>
 
     <h2>
+
         <i class="fa-solid fa-chalkboard-user"></i>
         Conferences & Workshops
+
     </h2>
 
-    <div class="gallery-grid" id="conference-gallery"></div>
+    <div class="gallery-grid" id="conference-gallery">
+
+        <div class="gallery-empty">
+            Loading photographs...
+        </div>
+
+    </div>
 
     <h2>
+
         <i class="fa-solid fa-images"></i>
         Other Activities
+
     </h2>
 
-    <div class="gallery-grid" id="activities-gallery"></div>
+    <div class="gallery-grid" id="activities-gallery">
+
+        <div class="gallery-empty">
+            Loading photographs...
+        </div>
+
+    </div>
 
 </section>
 
@@ -1723,36 +2612,61 @@ footer a {
 
 <section class="page" id="cv">
 
-    <div class="eyebrow">Curriculum vitae</div>
+    <h1>Curriculum Vitae</h1>
 
-    <h1>Sagnik Bhattacharyya, Ph.D.</h1>
+    <h3>Sagnik Bhattacharyya, Ph.D.</h3>
 
     <p>
+
         <strong>Postdoctoral Scholar</strong><br>
+
         Institute of Communications Engineering<br>
+
         National Sun Yat-sen University, Taiwan
+
     </p>
 
     <p>
+
         Email:
+
         <a href="mailto:sagnikbhattacharyya95@gmail.com">
             sagnikbhattacharyya95@gmail.com
         </a>
+
+    </p>
+
+    <p>
+
+        ORCID:
+
+        <a href="https://orcid.org/0000-0003-4315-8281"
+           target="_blank" rel="noopener">
+
+            0000-0003-4315-8281
+
+        </a>
+
     </p>
 
     <div class="button-row">
 
         <button class="btn primary" onclick="window.print()">
+
             <i class="fa-solid fa-print"></i>
             Print / Save CV Summary as PDF
+
         </button>
 
         <!--
-        Upload a public CV.pdf and uncomment this link.
+        Upload your public CV.pdf and uncomment
+        the following link to enable downloading.
 
         <a href="CV.pdf" class="btn" download>
+
             <i class="fa-solid fa-download"></i>
             Download Full CV
+
         </a>
         -->
 
@@ -1761,17 +2675,21 @@ footer a {
     <h2>Research Profile</h2>
 
     <p>
+
         Wireless communications researcher specializing in
         advanced multiple access, interference management,
-        cooperative communications, emerging antenna systems,
+        cooperative communications, emerging antenna systems
         and experimental validation.
+
     </p>
 
     <h2>Professional Experience</h2>
 
     <div class="entry">
 
-        <div class="entry-date">August 2026 – Present</div>
+        <div class="entry-date">
+            August 2026 – Present
+        </div>
 
         <h3>Postdoctoral Scholar</h3>
 
@@ -1781,7 +2699,9 @@ footer a {
 
     <div class="entry">
 
-        <div class="entry-date">February – July 2026</div>
+        <div class="entry-date">
+            February – July 2026
+        </div>
 
         <h3>Research Assistant</h3>
 
@@ -1832,13 +2752,34 @@ footer a {
 
     <p id="cv-review-summary"></p>
 
+    <h2>Leadership & Professional Activities</h2>
+
+    <ul>
+
+        <li>
+            IEEE Student Branch Vice-Chair,
+            IIT Ropar, 2022–2024.
+        </li>
+
+        <li>
+            IEEE Student Branch Chair,
+            IIT Ropar, 2021–2022.
+        </li>
+
+        <li>
+            President, Research Scholars' Forum,
+            IIT Ropar, 2021–2024.
+        </li>
+
+    </ul>
+
 </section>
 
 </main>
 </div>
 
 <!-- =====================================
-     PHOTO LIGHTBOX
+     GALLERY LIGHTBOX
 ====================================== -->
 
 <div class="lightbox"
@@ -1864,7 +2805,8 @@ footer a {
 
     </button>
 
-    <img id="lightbox-image" alt="Enlarged gallery photograph">
+    <img id="lightbox-image"
+         alt="Enlarged gallery photograph">
 
     <button class="lightbox-next"
             id="lightbox-next"
@@ -1874,7 +2816,10 @@ footer a {
 
     </button>
 
-    <div class="lightbox-counter" id="lightbox-counter"></div>
+    <div class="lightbox-counter"
+         id="lightbox-counter">
+
+    </div>
 
 </div>
 
@@ -1890,55 +2835,18 @@ footer a {
     &nbsp; | &nbsp;
 
     <a href="mailto:sagnikbhattacharyya95@gmail.com">
+
         <i class="fa-solid fa-envelope"></i>
         Contact
+
     </a>
 
 </footer>
-
-<!-- =====================================
-     AUTOMATIC GALLERY IMAGE DISCOVERY
-     Do not remove this section.
-====================================== -->
-
-{% assign image_extensions = ".jpg,.jpeg,.png,.webp,.gif,.avif" | split: "," %}
-
-<div id="gallery-image-source" hidden>
-
-    {% assign sorted_files = site.static_files | sort: "path" %}
-
-    {% for image in sorted_files %}
-
-        {% assign extension = image.extname | downcase %}
-
-        {% if image_extensions contains extension %}
-
-            {% if image.path contains "/gallery/conferences/" %}
-
-                <span data-category="conferences"
-                      data-src="{{ image.path | relative_url | escape }}">
-                </span>
-
-            {% elsif image.path contains "/gallery/other-activities/" %}
-
-                <span data-category="activities"
-                      data-src="{{ image.path | relative_url | escape }}">
-                </span>
-
-            {% endif %}
-
-        {% endif %}
-
-    {% endfor %}
-
-</div>
 
 <script>
 
 /* =========================================
    NEWS DATABASE
-
-   Add future news items at the top.
 ========================================= */
 
 const news = [
@@ -1952,7 +2860,7 @@ const news = [
     {
         date: "Aug 2026",
         title: "Joined NSYSU as a Postdoctoral Scholar",
-        description: "Intelligent Wireless Communication Lab (i-Wic Lab), National Sun Yat-sen University, Taiwan."
+        description: "Intelligent Wireless Communication Lab (i-WiC Lab), National Sun Yat-sen University, Taiwan."
     },
 
     {
@@ -1997,7 +2905,6 @@ const news = [
 /* =========================================
    PUBLICATION DATABASE
 
-   Format:
    ID, Category, Year, Title, Authors,
    Publication details, URL, Status
 ========================================= */
@@ -2207,7 +3114,7 @@ const publications = [
     ],
 
     // PREPRINTS
-    // Add additional preprints here later.
+    // Additional preprints can be added here.
 
     // BOOK CHAPTERS
 
@@ -2220,7 +3127,7 @@ const publications = [
         "Published"
     ],
 
-    // PATENTS
+    // PATENT APPLICATIONS
 
     [
         "P1", "patent", 2025,
@@ -2236,8 +3143,6 @@ const publications = [
 
 /* =========================================
    JOURNAL REVIEW DATABASE
-
-   Update the review counts here.
 ========================================= */
 
 const reviews = [
@@ -2270,75 +3175,6 @@ const reviews = [
 
 
 /* =========================================
-   PAGE NAVIGATION
-========================================= */
-
-function showPage() {
-
-    const requestedPage = window.location.hash.substring(1);
-
-    const validPages = [
-        "home",
-        "news",
-        "research",
-        "publications",
-        "experience",
-        "awards",
-        "service",
-        "gallery",
-        "cv"
-    ];
-
-    const currentPage = validPages.includes(requestedPage)
-        ? requestedPage
-        : "home";
-
-    document.querySelectorAll(".page").forEach(page => {
-
-        page.classList.toggle(
-            "active",
-            page.id === currentPage
-        );
-
-    });
-
-    document.querySelectorAll("nav a").forEach(link => {
-
-        const isActive = link.dataset.page === currentPage;
-
-        link.classList.toggle("active", isActive);
-
-        if (isActive) {
-
-            link.setAttribute("aria-current", "page");
-
-        } else {
-
-            link.removeAttribute("aria-current");
-
-        }
-
-    });
-
-    const activeHeading =
-        document.querySelector("#" + currentPage + " h1");
-
-    document.title =
-        activeHeading.textContent + " | Sagnik Bhattacharyya";
-
-    window.scrollTo({
-        top: 0,
-        behavior: "instant"
-    });
-
-}
-
-window.addEventListener("hashchange", showPage);
-
-showPage();
-
-
-/* =========================================
    HTML ESCAPING
 ========================================= */
 
@@ -2355,6 +3191,77 @@ function escapeHTML(text) {
 
 
 /* =========================================
+   HAMBURGER MENU
+========================================= */
+
+const menuToggle =
+    document.getElementById("menu-toggle");
+
+const dropdownMenu =
+    document.getElementById("dropdown-menu");
+
+function setMenu(open) {
+
+    dropdownMenu.hidden = !open;
+
+    menuToggle.setAttribute(
+        "aria-expanded",
+        String(open)
+    );
+
+    menuToggle.setAttribute(
+        "aria-label",
+        open ? "Close navigation menu" : "Open navigation menu"
+    );
+
+    menuToggle.innerHTML = open
+
+        ? '<i class="fa-solid fa-xmark"></i>'
+
+        : '<i class="fa-solid fa-bars"></i>';
+
+}
+
+menuToggle.addEventListener("click", () => {
+
+    setMenu(dropdownMenu.hidden);
+
+});
+
+document.addEventListener("click", event => {
+
+    if (!event.target.closest(".menu-wrapper")) {
+
+        setMenu(false);
+
+    }
+
+});
+
+dropdownMenu.querySelectorAll("a").forEach(link => {
+
+    link.addEventListener("click", () => {
+
+        setMenu(false);
+
+    });
+
+});
+
+document.addEventListener("keydown", event => {
+
+    if (event.key === "Escape" && !dropdownMenu.hidden) {
+
+        setMenu(false);
+
+        menuToggle.focus();
+
+    }
+
+});
+
+
+/* =========================================
    NEWS RENDERING
 ========================================= */
 
@@ -2367,7 +3274,9 @@ function renderNews(items, target) {
             <div class="timeline-item">
 
                 <div class="date">
+
                     ${escapeHTML(item.date)}
+
                 </div>
 
                 <div>
@@ -2408,9 +3317,34 @@ const categoryNames = {
 function highlightAuthor(authors) {
 
     return escapeHTML(authors).replace(
-        /S\. Bhattacharyya/g,
-        "<strong>S. Bhattacharyya</strong>"
+
+        /S\. Bhattacharyya|Sagnik Bhattacharyya/g,
+
+        match => "<strong>" + match + "</strong>"
+
     );
+
+}
+
+function setPublicationFilter(category) {
+
+    activeFilter = category;
+
+    document.querySelectorAll(".filter-btn").forEach(button => {
+
+        const selected =
+            button.dataset.filter === category;
+
+        button.classList.toggle("active", selected);
+
+        button.setAttribute(
+            "aria-pressed",
+            String(selected)
+        );
+
+    });
+
+    renderPublications();
 
 }
 
@@ -2438,9 +3372,13 @@ function renderPublications() {
     const groups = [
 
         ["journal", "Journal Publications"],
+
         ["conference", "Conference Publications"],
+
         ["preprint", "Preprints"],
+
         ["chapter", "Book Chapters"],
+
         ["patent", "Patent Applications"]
 
     ];
@@ -2459,8 +3397,10 @@ function renderPublications() {
 
         items.forEach(paper => {
 
-            const [id, type, year, title, authors,
-                   venue, url, status] = paper;
+            const [
+                id, type, year, title,
+                authors, venue, url, status
+            ] = paper;
 
             const statusClass =
                 status === "Accepted" ? " accepted" : "";
@@ -2490,28 +3430,40 @@ function renderPublications() {
 
             content += `
 
-                <article class="publication">
+                <article class="publication"
+                         id="paper-${escapeHTML(id)}">
 
                     <span class="pub-label">
+
                         ${categoryNames[type]}
+
                     </span>
 
                     <span class="pub-label">
+
                         ${year}
+
                     </span>
 
                     ${statusLabel}
 
                     <div class="publication-title">
-                        [${escapeHTML(id)}] ${escapeHTML(title)}
+
+                        [${escapeHTML(id)}]
+                        ${escapeHTML(title)}
+
                     </div>
 
                     <div class="authors">
+
                         ${highlightAuthor(authors)}
+
                     </div>
 
                     <div class="venue">
+
                         ${escapeHTML(venue)}
+
                     </div>
 
                     <div class="pub-links">
@@ -2536,10 +3488,13 @@ function renderPublications() {
     });
 
     document.getElementById("publication-list").innerHTML =
+
         content || "<p>No matching publications found.</p>";
 
     document.getElementById("publication-result").textContent =
+
         "Showing " + filtered.length + " of " +
+
         publications.length + " research records.";
 
 }
@@ -2548,43 +3503,26 @@ document.querySelectorAll(".filter-btn").forEach(button => {
 
     button.addEventListener("click", () => {
 
-        activeFilter = button.dataset.filter;
-
-        document.querySelectorAll(".filter-btn").forEach(btn => {
-
-            btn.classList.toggle("active", btn === button);
-
-            btn.setAttribute(
-                "aria-pressed",
-                String(btn === button)
-            );
-
-        });
-
-        renderPublications();
+        setPublicationFilter(button.dataset.filter);
 
     });
-
-    button.setAttribute(
-        "aria-pressed",
-        String(button.dataset.filter === activeFilter)
-    );
 
 });
 
 document.getElementById("publication-search")
     .addEventListener("input", renderPublications);
 
-renderPublications();
+setPublicationFilter("all");
 
 
 /* =========================================
-   COPY CITATION FUNCTION
+   COPY CITATION
 ========================================= */
 
 async function copyCitation(id, button) {
 
-    const paper = publications.find(item => item[0] === id);
+    const paper =
+        publications.find(item => item[0] === id);
 
     if (!paper) return;
 
@@ -2597,7 +3535,9 @@ async function copyCitation(id, button) {
         : "";
 
     const citation =
+
         paper[4] + ', "' + paper[3] + '," ' +
+
         paper[5] + status;
 
     try {
@@ -2623,31 +3563,111 @@ async function copyCitation(id, button) {
 
 
 /* =========================================
+   RELATED PUBLICATIONS ON RESEARCH PAGE
+========================================= */
+
+document.querySelectorAll(".related-papers").forEach(container => {
+
+    const ids =
+        container.dataset.papers.split(",");
+
+    const related = ids.map(id =>
+
+        publications.find(paper => paper[0] === id.trim())
+
+    ).filter(Boolean);
+
+    if (related.length === 0) {
+
+        container.hidden = true;
+
+        return;
+
+    }
+
+    const heading = document.createElement("strong");
+
+    heading.textContent = "Related Publications";
+
+    container.appendChild(heading);
+
+    const list = document.createElement("ul");
+
+    related.forEach(paper => {
+
+        const item = document.createElement("li");
+
+        const link = document.createElement("button");
+
+        link.type = "button";
+
+        link.textContent =
+            "[" + paper[0] + "] " + paper[3];
+
+        link.addEventListener("click", () => {
+
+            document.getElementById("publication-search").value = "";
+
+            setPublicationFilter("all");
+
+            const destination = "#paper-" + paper[0];
+
+            if (window.location.hash === destination) {
+
+                showPage();
+
+            } else {
+
+                window.location.hash = destination;
+
+            }
+
+        });
+
+        item.appendChild(link);
+
+        list.appendChild(item);
+
+    });
+
+    container.appendChild(list);
+
+});
+
+
+/* =========================================
    AUTOMATIC PUBLICATION COUNTS
 ========================================= */
 
 document.getElementById("journal-count").textContent =
+
     publications.filter(p => p[1] === "journal").length;
 
 document.getElementById("conference-count").textContent =
+
     publications.filter(p => p[1] === "conference").length;
 
 
 /* =========================================
-   JOURNAL REVIEW COUNTS
+   JOURNAL REVIEW STATISTICS
 ========================================= */
 
 const totalReviews = reviews.reduce(
+
     (total, journal) => total + journal[1], 0
+
 );
 
 document.getElementById("review-count").textContent =
+
     totalReviews;
 
 document.getElementById("review-journals").textContent =
+
     reviews.length;
 
 document.getElementById("review-table").innerHTML =
+
     reviews.map(journal => `
 
         <tr>
@@ -2663,8 +3683,11 @@ document.getElementById("review-table").innerHTML =
 document.getElementById("cv-review-summary").textContent =
 
     "Reviewer for " + reviews.length +
+
     " journals and eight conference series. " +
+
     "Completed " + totalReviews +
+
     " journal manuscript reviews as currently listed.";
 
 
@@ -2705,52 +3728,194 @@ document.getElementById("cv-publications").innerHTML =
 
 /* =========================================
    AUTOMATIC PHOTO GALLERY
+
+   Uses GitHub's public repository API.
+   No Jekyll or YAML front matter required.
+   No personal access token required.
 ========================================= */
+
+const githubRepository =
+
+    "sagnik-bhattacharyya/sagnik-bhattacharyya.github.io";
 
 const galleryPhotos = {
 
     conferences: [],
+
     activities: []
 
 };
 
-document.querySelectorAll(
-    "#gallery-image-source [data-category]"
-).forEach(item => {
+let galleryLoaded = false;
 
-    const category = item.dataset.category;
+let galleryLoading = false;
 
-    const src = item.dataset.src;
+const galleryFolders = [
 
-    if (galleryPhotos[category]) {
+    {
+        category: "conferences",
+        folder: "gallery/conferences",
+        target: "conference-gallery"
+    },
 
-        galleryPhotos[category].push(src);
+    {
+        category: "activities",
+        folder: "gallery/other-activities",
+        target: "activities-gallery"
+    }
+
+];
+
+/*
+   Optional manual fallback:
+
+   If you ever want to specify photographs manually,
+   enter their paths in the appropriate array.
+
+   Example:
+   "gallery/conferences/Globecom.jpg"
+*/
+
+const manualGalleryPhotos = {
+
+    conferences: [],
+
+    activities: []
+
+};
+
+function encodePath(path) {
+
+    return path.split("/")
+
+        .map(encodeURIComponent)
+
+        .join("/");
+
+}
+
+async function discoverPhotos(folder) {
+
+    const apiURL =
+
+        "https://api.github.com/repos/" +
+
+        githubRepository +
+
+        "/contents/" +
+
+        encodePath(folder) +
+
+        "?ref=main";
+
+    const response = await fetch(apiURL);
+
+    if (response.status === 404) {
+
+        return [];
 
     }
 
-});
+    if (!response.ok) {
 
-function renderGallery(category, target) {
+        throw new Error(
+            "Gallery request failed: " + response.status
+        );
 
-    const container = document.getElementById(target);
+    }
 
-    const photos = galleryPhotos[category];
+    const files = await response.json();
+
+    if (!Array.isArray(files)) {
+
+        throw new Error("Unexpected gallery response.");
+
+    }
+
+    return files
+
+        .filter(file =>
+
+            file.type === "file" &&
+
+            /\.(jpg|jpeg|png|webp|gif|avif)$/i.test(file.name)
+
+        )
+
+        .sort((a, b) =>
+
+            a.name.localeCompare(
+                b.name,
+                undefined,
+                {numeric: true}
+            )
+
+        )
+
+        .map(file => encodePath(file.path));
+
+}
+
+function renderGallery(category, target, error = false) {
+
+    const container =
+        document.getElementById(target);
+
+    const photos =
+        galleryPhotos[category];
 
     container.replaceChildren();
 
     if (photos.length === 0) {
 
-        container.innerHTML = `
+        const message =
+            document.createElement("div");
 
-            <div class="gallery-empty">
+        message.className = "gallery-empty";
 
-                <i class="fa-regular fa-images"></i>
+        message.innerHTML =
 
-                Photographs will be added soon.
+            '<i class="fa-regular fa-images"></i>';
 
-            </div>
+        if (error) {
 
-        `;
+            message.append(
+
+                "Photographs are temporarily unavailable. Please try again later."
+
+            );
+
+            const retry = document.createElement("button");
+
+            retry.type = "button";
+
+            retry.className = "btn";
+
+            retry.style.display = "block";
+
+            retry.style.margin = "12px auto 0";
+
+            retry.textContent = "Retry";
+
+            retry.addEventListener("click", () => {
+
+                loadGallery(true);
+
+            });
+
+            message.appendChild(retry);
+
+        } else {
+
+            message.append(
+
+                "Photographs will be added soon."
+
+            );
+
+        }
+
+        container.appendChild(message);
 
         return;
 
@@ -2758,18 +3923,23 @@ function renderGallery(category, target) {
 
     photos.forEach((src, index) => {
 
-        const button = document.createElement("button");
+        const button =
+            document.createElement("button");
 
         button.className = "gallery-item";
 
         button.type = "button";
 
         button.setAttribute(
+
             "aria-label",
+
             "Enlarge photograph " + (index + 1)
+
         );
 
-        const img = document.createElement("img");
+        const img =
+            document.createElement("img");
 
         img.src = src;
 
@@ -2781,11 +3951,12 @@ function renderGallery(category, target) {
 
             category === "conferences"
 
-            ? "Conference and workshop photograph " + (index + 1)
+            ? "Conference photograph " + (index + 1)
 
             : "Other activities photograph " + (index + 1);
 
-        const icon = document.createElement("span");
+        const icon =
+            document.createElement("span");
 
         icon.className = "zoom-icon";
 
@@ -2809,13 +3980,74 @@ function renderGallery(category, target) {
 
 }
 
-renderGallery("conferences", "conference-gallery");
+async function loadGallery(force = false) {
 
-renderGallery("activities", "activities-gallery");
+    if (galleryLoading) return;
+
+    if (galleryLoaded && !force) return;
+
+    galleryLoading = true;
+
+    const results = await Promise.all(
+
+        galleryFolders.map(async item => {
+
+            document.getElementById(item.target).innerHTML =
+
+                '<div class="gallery-empty">Loading photographs...</div>';
+
+            try {
+
+                const discovered =
+                    await discoverPhotos(item.folder);
+
+                galleryPhotos[item.category] =
+
+                    [...new Set([
+
+                        ...discovered,
+
+                        ...manualGalleryPhotos[item.category].map(encodePath)
+
+                    ])];
+
+                renderGallery(item.category, item.target);
+
+                return true;
+
+            } catch (error) {
+
+                galleryPhotos[item.category] =
+
+                    manualGalleryPhotos[item.category].map(encodePath);
+
+                renderGallery(
+
+                    item.category,
+
+                    item.target,
+
+                    true
+
+                );
+
+                return false;
+
+            }
+
+        })
+
+    );
+
+    galleryLoaded = results.every(Boolean);
+
+    galleryLoading = false;
+
+}
 
 
 /* =========================================
-   FULL-SIZE PHOTO VIEWER
+   FULL-SCREEN PHOTO VIEWER
 ========================================= */
 
 let currentGallery = [];
@@ -2826,15 +4058,20 @@ let previousFocus = null;
 
 let previousOverflow = "";
 
-const lightbox = document.getElementById("lightbox");
+const lightbox =
+    document.getElementById("lightbox");
 
-const lightboxImage = document.getElementById("lightbox-image");
+const lightboxImage =
+    document.getElementById("lightbox-image");
 
-const lightboxClose = document.getElementById("lightbox-close");
+const lightboxClose =
+    document.getElementById("lightbox-close");
 
-const lightboxPrev = document.getElementById("lightbox-prev");
+const lightboxPrev =
+    document.getElementById("lightbox-prev");
 
-const lightboxNext = document.getElementById("lightbox-next");
+const lightboxNext =
+    document.getElementById("lightbox-next");
 
 function openLightbox(category, index, trigger) {
 
@@ -2861,6 +4098,7 @@ function updateLightbox() {
     if (currentGallery.length === 0) return;
 
     lightboxImage.src =
+
         currentGallery[currentPhotoIndex];
 
     document.getElementById("lightbox-counter").textContent =
@@ -2871,9 +4109,11 @@ function updateLightbox() {
 
         currentGallery.length;
 
-    lightboxPrev.hidden = currentGallery.length < 2;
+    lightboxPrev.hidden =
+        currentGallery.length < 2;
 
-    lightboxNext.hidden = currentGallery.length < 2;
+    lightboxNext.hidden =
+        currentGallery.length < 2;
 
 }
 
@@ -2884,8 +4124,10 @@ function changePhoto(direction) {
     currentPhotoIndex =
 
         (currentPhotoIndex +
-         direction +
-         currentGallery.length) %
+
+        direction +
+
+        currentGallery.length) %
 
         currentGallery.length;
 
@@ -2897,7 +4139,8 @@ function closeLightbox() {
 
     lightbox.hidden = true;
 
-    document.body.style.overflow = previousOverflow;
+    document.body.style.overflow =
+        previousOverflow;
 
     lightboxImage.removeAttribute("src");
 
@@ -2962,22 +4205,29 @@ document.addEventListener("keydown", event => {
     if (event.key === "Tab") {
 
         const controls = [
+
             lightboxClose,
+
             lightboxPrev,
+
             lightboxNext
+
         ].filter(button => !button.hidden);
 
         const first = controls[0];
 
-        const last = controls[controls.length - 1];
+        const last =
+            controls[controls.length - 1];
 
-        if (event.shiftKey && document.activeElement === first) {
+        if (event.shiftKey &&
+            document.activeElement === first) {
 
             event.preventDefault();
 
             last.focus();
 
-        } else if (!event.shiftKey && document.activeElement === last) {
+        } else if (!event.shiftKey &&
+                   document.activeElement === last) {
 
             event.preventDefault();
 
@@ -2991,10 +4241,170 @@ document.addEventListener("keydown", event => {
 
 
 /* =========================================
+   PAGE NAVIGATION
+========================================= */
+
+function showPage() {
+
+    const requested =
+        window.location.hash.substring(1);
+
+    const validPages = [
+
+        "home",
+        "news",
+        "research",
+        "publications",
+        "experience",
+        "awards",
+        "service",
+        "gallery",
+        "cv"
+
+    ];
+
+    let currentPage =
+        validPages.includes(requested)
+
+        ? requested
+
+        : "home";
+
+    let sectionTarget = null;
+
+    if (requested.startsWith("research-") &&
+        document.getElementById(requested)) {
+
+        currentPage = "research";
+
+        sectionTarget = requested;
+
+    }
+
+    if (requested.startsWith("paper-")) {
+
+        currentPage = "publications";
+
+        document.getElementById("publication-search").value = "";
+
+        setPublicationFilter("all");
+
+        if (document.getElementById(requested)) {
+
+            sectionTarget = requested;
+
+        }
+
+    }
+
+    document.querySelectorAll(".page").forEach(page => {
+
+        page.classList.toggle(
+
+            "active",
+
+            page.id === currentPage
+
+        );
+
+    });
+
+    document.querySelectorAll("[data-page]").forEach(link => {
+
+        const isActive =
+            link.dataset.page === currentPage;
+
+        link.classList.toggle("active", isActive);
+
+        if (isActive) {
+
+            link.setAttribute(
+                "aria-current",
+                "page"
+            );
+
+        } else {
+
+            link.removeAttribute("aria-current");
+
+        }
+
+    });
+
+    if (currentPage === "home") {
+
+        document.title =
+            "Sagnik Bhattacharyya | Homepage";
+
+    } else {
+
+        const heading = document.querySelector(
+
+            "#" + currentPage + " h1"
+
+        );
+
+        document.title =
+
+            heading.textContent +
+
+            " | Sagnik Bhattacharyya";
+
+    }
+
+    setMenu(false);
+
+    if (currentPage === "gallery") {
+
+        loadGallery();
+
+    }
+
+    requestAnimationFrame(() => {
+
+        if (sectionTarget) {
+
+            document.getElementById(sectionTarget)
+                .scrollIntoView({block: "start"});
+
+        } else {
+
+            window.scrollTo({
+
+                top: 0,
+
+                behavior: "instant"
+
+            });
+
+        }
+
+    });
+
+}
+
+window.addEventListener("hashchange", showPage);
+
+document.querySelector(".brand")
+    .addEventListener("click", () => {
+
+        if (window.location.hash === "#home") {
+
+            showPage();
+
+        }
+
+    });
+
+showPage();
+
+
+/* =========================================
    AUTOMATIC COPYRIGHT YEAR
 ========================================= */
 
 document.getElementById("current-year").textContent =
+
     new Date().getFullYear();
 
 </script>
